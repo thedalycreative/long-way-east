@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>The Long Way East — Tim &amp; D'arcy, 2027</title>
-<meta name="description" content="Perth to Melbourne, the scenic way — through the Red Centre and down the Great Ocean Road. A 2027 crossing.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Long Way East: Tim &amp; D'arcy, 2027</title>
+<meta name="description" content="Perth to Melbourne the scenic way, through the Red Centre and along the Great Ocean Road. A 2027 road trip.">
 <link rel="canonical" href="https://long-way-east.vercel.app/">
-<meta name="theme-color" content="#2a1a12">
+<meta name="theme-color" content="#1a0f17">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Long Way East">
-<meta property="og:description" content="Perth to Melbourne, the scenic way — through the Red Centre and down the Great Ocean Road. A road trip by Tim &amp; D'arcy.">
+<meta property="og:description" content="Perth to Melbourne the scenic way, through the Red Centre and along the Great Ocean Road.">
 <meta property="og:url" content="https://long-way-east.vercel.app/">
 <meta property="og:image" content="https://long-way-east.vercel.app/images/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,516 +19,475 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f3e9d9; --paper2:#ece0cb;
-    --ink:#1b1610; --ink2:#4a3d30;
-    --ochre:#c4632c; --rust:#8f3a20; --teal:#1f5d54; --gold:#c79551; --sand:#d8c3a0;
-    --cream:#f7f0e4;
-    --maxw:1240px;
-    --ease:cubic-bezier(.16,1,.3,1);
+    --night:#1a0f17; --plum:#4a1f3a; --earth:#a23b24; --line:#ffcf3a;
+    --sign:#00623a; --white:#fff; --soft:#f6dfd6;
+    --ease:cubic-bezier(.2,.8,.2,1);
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{
-    background:var(--paper); color:var(--ink);
-    font-family:"Hanken Grotesk",system-ui,sans-serif;
-    font-weight:400; line-height:1.6; overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-  /* grain overlay for depth */
-  body::after{
-    content:""; position:fixed; inset:0; z-index:9000; pointer-events:none;
-    opacity:.05; mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  ::selection{background:var(--ochre);color:var(--cream)}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
+  body{font-family:Overpass,"Highway Gothic",Arial,sans-serif;font-size:18px;line-height:1.55;color:var(--white);overflow-x:clip;
+    background:linear-gradient(180deg,#1a0f17 0,#1a0f17 90svh,#5b2030 135svh,#9c3f2c 55%,#5a2a56 80%,#14142f 100%)}
   img{display:block;max-width:100%}
-  .mono{font-family:"Space Mono",monospace}
-  .serif{font-family:"Fraunces",serif}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:var(--line);text-underline-offset:3px}
+  h1,h2,h3{font-weight:900;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+  .wrap{width:min(1320px,100% - 40px);margin-inline:auto}
+  :focus-visible{outline:3px solid var(--line);outline-offset:3px}
+  .skip{position:fixed;left:12px;top:-70px;z-index:60;background:#000;padding:12px 18px}
+  .skip:focus{top:14px}
 
-  /* ---------- top scroll-progress road ---------- */
-  .roadbar{position:fixed;top:0;left:0;right:0;height:4px;z-index:8000;background:rgba(27,22,16,.12)}
-  .roadbar i{display:block;height:100%;width:0%;background:
-     repeating-linear-gradient(90deg,var(--ochre) 0 14px,transparent 14px 26px),var(--rust);
-     transition:width .08s linear}
+  /* the road along the top shows how far down the page you are */
+  .road{position:fixed;inset:0 0 auto;height:8px;z-index:50;background:rgba(0,0,0,.35)}
+  .road i{display:block;height:100%;width:100%;clip-path:inset(0 100% 0 0);background:#26262b}
+  .road i::after{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 18px,transparent 18px 32px)}
 
-  /* ---------- masthead ---------- */
-  .mast{position:fixed;top:0;left:0;right:0;z-index:7000;display:flex;justify-content:space-between;
-        align-items:center;padding:18px clamp(18px,4vw,46px);mix-blend-mode:difference;color:#fff}
-  .mast .mono{font-size:12px;letter-spacing:.22em;text-transform:uppercase}
-  .mast .now{opacity:.85;text-align:right;max-width:46vw}
+  /* ---------- opening ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+  .hero img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;z-index:-2;will-change:transform}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+    linear-gradient(180deg,rgba(58,28,84,.55) 0,rgba(226,98,52,.12) 38%,rgba(26,15,23,.45) 62%,#1a0f17 100%)}
+  .hero .wrap{padding:120px 0 64px;animation:rise 1.1s var(--ease) both}
+  .hero h1{font-size:clamp(64px,13vw,196px);line-height:.84;letter-spacing:-.045em}
+  .hero p{font-size:clamp(19px,2.1vw,27px);line-height:1.35;max-width:31ch;margin-top:26px}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:30px;font-size:19px;list-style:none}
+  .facts b{font-weight:900;font-size:27px;margin-right:4px}
+  .go{display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:15px 26px 12px;border-radius:10px;color:#fff;font-weight:800;font-size:20px;text-decoration:none;
+    background:linear-gradient(120deg,#00824d,var(--sign) 55%,#004a3f);background-size:220% 100%;box-shadow:inset 0 0 0 2px #fff,0 14px 34px rgba(0,0,0,.4);transition:background-position .5s var(--ease),transform .3s var(--ease),box-shadow .3s}
+  .go svg{width:20px;height:20px;margin-top:-4px;transition:transform .35s var(--ease)}
+  .go:hover{background-position:100% 0;transform:translateY(-3px);box-shadow:inset 0 0 0 2px #fff,0 20px 44px rgba(0,0,0,.5)}
+  .go:hover svg{transform:translateY(5px)}
+  @keyframes rise{from{opacity:0;transform:translateY(36px)}}
 
-  /* ---------- side rail (desktop) ---------- */
-  .rail{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:6500;
-        display:none;flex-direction:column;gap:14px;align-items:center}
-  .rail::before{content:"";position:absolute;top:-4px;bottom:-4px;left:50%;width:1px;
-        background:rgba(27,22,16,.18);transform:translateX(-50%)}
-  .rail button{position:relative;width:9px;height:9px;border-radius:50%;border:1px solid var(--ink2);
-        background:transparent;cursor:pointer;padding:0;transition:all .4s var(--ease)}
-  .rail button.on{background:var(--ochre);border-color:var(--ochre);transform:scale(1.5)}
-  @media(min-width:1040px){.rail{display:flex}}
+  /* ---------- route ---------- */
+  .route{padding:clamp(64px,10vh,120px) 0 90px}
+  .lead{display:grid;gap:22px 60px;margin-bottom:44px}
+  .lead h2,.end h2{font-size:clamp(40px,6vw,84px)}
+  .lead p{font-size:20px;max-width:56ch;color:var(--soft)}
+  .split{display:grid;gap:26px}
+  .map{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#2a86a0,#15557c 45%,#152a58);box-shadow:0 26px 60px rgba(20,6,20,.45)}
+  .map svg{display:block;width:100%;height:auto}
+  .state{fill:url(#land);stroke:rgba(255,226,200,.34);stroke-linejoin:round}
+  .tar,.paint,.hit,.draw{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .tar{stroke:#242228}
+  .paint{stroke:var(--line);stroke-linecap:butt}
+  .leg{transition:opacity .25s}
+  .leg .tar,.leg .paint{transition:stroke .25s,stroke-width .25s}
+  .hit{stroke:transparent;pointer-events:stroke;cursor:help;outline:none}
+  .busy .leg:not(.on){opacity:.4}
+  .leg.on .tar{stroke:#fff}
+  .leg.on .paint{stroke:#d6301f}
+  .draw{stroke:#fff;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s linear}
+  .drawn .draw{stroke-dashoffset:0}
+  .lead-line{stroke:#fff;opacity:.75;pointer-events:none}
+  .stop{cursor:pointer;outline:none}
+  .stop circle{fill:#fff;stroke:#1a0f17;transition:fill .25s,r .25s var(--ease)}
+  .stop text{fill:#1a0f17;font-weight:900;text-anchor:middle;pointer-events:none}
+  .stop .name{pointer-events:auto;fill:#fff;font-weight:800;text-anchor:start;paint-order:stroke;stroke:rgba(40,12,16,.85);stroke-linejoin:round}
+  .stop:hover circle,.stop:focus-visible circle,.stop.near circle{fill:var(--line)}
+  .stop:focus-visible circle{stroke:#fff}
+  .stop.open circle{fill:var(--sign);stroke:#fff}
+  .stop.open .no{fill:#fff}
+  .stop .spot{fill:transparent;stroke:none!important}
+  .sign{position:absolute;left:0;top:0;z-index:5;width:max-content;max-width:min(290px,calc(100% - 20px));padding:13px 17px 9px;border-radius:9px;background:linear-gradient(160deg,#00824d,var(--sign));
+    box-shadow:inset 0 0 0 2px #fff,0 12px 30px rgba(0,0,0,.45);pointer-events:none;opacity:0;transition:opacity .18s}
+  .sign.show{opacity:1}
+  .sign b{display:block;font-weight:800;font-size:19px;line-height:1.15}
+  .sign .far{white-space:nowrap;display:flex;gap:18px;font-size:23px;font-weight:900;line-height:1.2;margin-top:5px;color:var(--line)}
+  .sign small{display:block;font-size:15px;line-height:1.3;margin-top:3px}
 
-  /* ---------- HERO ---------- */
-  .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;background:#2a1a12;
-        align-items:flex-end;color:var(--cream)}
-  .hero .bg{position:absolute;inset:0;z-index:0}
-  .hero .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
-  .hero::before{content:"";position:absolute;inset:0;z-index:1;
-        background:linear-gradient(180deg,rgba(20,12,8,.55) 0%,rgba(20,12,8,.05) 32%,rgba(20,12,8,.25) 60%,rgba(15,9,6,.92) 100%)}
-  .hero-in{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin:0 auto;
-        padding:0 clamp(20px,5vw,56px) clamp(40px,8vh,90px)}
-  .kicker{font-family:"Space Mono",monospace;font-size:clamp(11px,1.4vw,13px);letter-spacing:.34em;
-        text-transform:uppercase;color:var(--sand);display:flex;align-items:center;gap:14px}
-  .kicker::before{content:"";width:42px;height:1px;background:var(--gold)}
-  .hero h1{font-family:"Fraunces",serif;font-weight:340;font-size:clamp(54px,11vw,150px);
-        line-height:.92;letter-spacing:-.015em;margin:.22em 0 .12em}
-  .hero h1 em{font-style:italic;color:var(--gold);font-weight:340}
-  .hero .lede{font-size:clamp(16px,2.1vw,22px);max-width:30ch;color:#efe6d6;font-weight:350}
-  .hero .byline{margin-top:14px;font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.1em;color:var(--sand)}
-  .stats{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,52px);margin-top:clamp(26px,5vh,46px);
-        padding-top:24px;border-top:1px solid rgba(247,240,228,.22)}
-  .stat .n{font-family:"Fraunces",serif;font-size:clamp(26px,4vw,40px);line-height:1;font-weight:380}
-  .stat .l{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin-top:6px}
-  .scrolls{position:absolute;left:50%;bottom:20px;z-index:2;transform:translateX(-50%);
-        font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.3em;color:var(--sand);
-        text-transform:uppercase;animation:bob 2.4s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+  /* ---------- stops ---------- */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:14px;align-content:start}
+  .tile{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(170deg,#3a1a33,#231326);scroll-margin:24px;box-shadow:0 10px 26px rgba(20,6,20,.35);
+    transition:box-shadow .35s,transform .35s var(--ease)}
+  .js .tile.wait{opacity:0;transform:translateY(40px)}
+  .tile.in{animation:rise .7s var(--ease) both;animation-delay:var(--d,0s)}
+  .pic{position:relative;aspect-ratio:1/1;overflow:hidden}
+  .pic img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+  .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,20,70,.05) 35%,rgba(150,45,25,.5) 68%,rgba(24,9,20,.94) 100%);transition:opacity .4s}
+  .tile h3{position:absolute;inset:0 0 auto;z-index:2;aspect-ratio:1/1;letter-spacing:-.015em}
+  .tile h3 button{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:16px;border-radius:16px;font-weight:900;font-size:clamp(21px,2vw,28px);line-height:1.02}
+  .tile h3 button:focus-visible{outline-offset:-5px}
+  .tile h3 small{font-weight:600;font-size:16px;letter-spacing:0;line-height:1.25;margin-top:7px;color:var(--soft)}
+  .num{position:absolute;left:14px;top:14px;min-width:34px;height:34px;padding:3px 6px 0;display:grid;place-items:center;border-radius:99px;background:#fff;color:#1a0f17;font-size:17px;letter-spacing:0;transition:background .3s,color .3s}
+  .tile:hover .pic img,.tile.near .pic img{transform:scale(1.08)}
+  .tile:not(.open):hover,.tile.near:not(.open){transform:translateY(-5px);box-shadow:0 0 0 3px var(--line),0 20px 40px rgba(20,6,20,.5)}
+  .tile:hover .num,.tile.near .num{background:var(--line)}
+  .tile.open{grid-column:1/-1}
+  .tile.open .pic,.tile.open h3{aspect-ratio:16/10}
+  .tile.open h3 button{font-size:clamp(36px,4.4vw,58px);padding:22px}
+  .tile.open h3 small{display:none}
+  .tile.open .num{background:var(--sign);color:#fff;box-shadow:0 0 0 2px #fff}
+  .more{padding:22px}
+  .more[hidden]{display:none}
+  .trip{display:inline-block;padding:9px 14px 6px;border-radius:7px;background:linear-gradient(160deg,#00824d,var(--sign));box-shadow:inset 0 0 0 2px rgba(255,255,255,.9);font-weight:800;font-size:17px;line-height:1.3;margin-bottom:16px}
+  .more dl{margin-top:20px;display:grid;gap:0}
+  .more dl div{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:13px 0 11px;border-top:1px solid rgba(255,255,255,.2)}
+  .more dt{font-weight:800;color:var(--line)}
+  .nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .nav button{padding:11px 17px 8px;border-radius:8px;font-weight:800;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);background:linear-gradient(90deg,#fff 50%,transparent 50%) 100% 0/205% 100%;transition:background-position .35s var(--ease),color .25s}
+  .nav button:hover{background-position:0 0;color:#1a0f17}
 
-  /* ---------- OVERVIEW / MAP ---------- */
-  .intro{max-width:var(--maxw);margin:0 auto;padding:clamp(70px,12vh,140px) clamp(20px,5vw,56px) clamp(30px,6vh,60px)}
-  .intro .eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--rust)}
-  .intro h2{font-family:"Fraunces",serif;font-weight:330;font-size:clamp(30px,5.4vw,62px);line-height:1.04;
-        letter-spacing:-.01em;margin:.35em 0 .5em;max-width:18ch}
-  .intro h2 em{font-style:italic;color:var(--ochre)}
-  .intro p.body{font-size:clamp(16px,1.9vw,20px);max-width:60ch;color:var(--ink2)}
-
-  .mapwrap{position:relative;margin:clamp(30px,6vh,64px) 0 0;border:1px solid rgba(27,22,16,.2);
-        background:
-          linear-gradient(rgba(27,22,16,.045) 1px,transparent 1px) 0 0/100% 38px,
-          linear-gradient(90deg,rgba(27,22,16,.045) 1px,transparent 1px) 0 0/38px 100%,
-          var(--paper2);
-        padding:clamp(16px,3vw,30px);border-radius:2px}
-  .mapwrap .corner{position:absolute;width:14px;height:14px;border:1px solid var(--rust)}
-  .mapwrap .c1{top:8px;left:8px;border-right:0;border-bottom:0}
-  .mapwrap .c2{top:8px;right:8px;border-left:0;border-bottom:0}
-  .mapwrap .c3{bottom:8px;left:8px;border-right:0;border-top:0}
-  .mapwrap .c4{bottom:8px;right:8px;border-left:0;border-top:0}
-  .maphd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;
-        font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);margin-bottom:10px}
-  svg.routemap{width:100%;height:auto;display:block;overflow:visible}
-  .routemap .route{fill:none;stroke:var(--rust);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
-        stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
-  .mapwrap.draw .routemap .route{transition:stroke-dashoffset 2.8s var(--ease);stroke-dashoffset:0}
-  .routemap .dot{fill:var(--paper);stroke:var(--ink);stroke-width:2;opacity:0;transform:scale(0);transform-origin:center;
-        transform-box:fill-box;transition:all .5s var(--ease)}
-  .mapwrap.draw .routemap .dot{opacity:1;transform:scale(1)}
-  .routemap .dot.end{fill:var(--ochre);stroke:var(--rust)}
-  .routemap .lbl{font-family:"Space Mono",monospace;font-size:13px;fill:var(--ink2);letter-spacing:.04em;opacity:0;transition:opacity .6s var(--ease)}
-  .mapwrap.draw .routemap .lbl{opacity:1}
-  .routemap .anchor{font-family:"Fraunces",serif;font-size:19px;fill:var(--ink);font-style:italic}
-  .routemap .compass{fill:var(--rust);font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em}
-
-  /* ---------- STOPS ---------- */
-  .leg-tag{max-width:var(--maxw);margin:0 auto;padding:clamp(40px,7vh,72px) clamp(20px,5vw,56px) 0;
-        font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--rust);
-        display:flex;align-items:center;gap:14px}
-  .leg-tag::after{content:"";flex:1;height:1px;background:rgba(143,58,32,.3)}
-
-  .stop{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;background:#2a1a12;align-items:flex-end;color:var(--cream)}
-  .stop .media{position:absolute;inset:0;z-index:0;overflow:hidden}
-  .stop .media img{width:100%;height:118%;object-fit:cover;will-change:transform;opacity:0;transition:opacity 1.1s ease}
-  .stop .media img.ld{opacity:1}
-  .stop::before{content:"";position:absolute;inset:0;z-index:1;
-        background:linear-gradient(180deg,rgba(18,11,7,.42) 0%,rgba(18,11,7,.08) 22%,rgba(18,11,7,.52) 50%,rgba(13,8,5,.95) 100%)}
-  .stop .frame{position:absolute;inset:clamp(12px,2.2vw,24px);z-index:2;border:1px solid rgba(247,240,228,.22);pointer-events:none}
-  .stop-in{position:relative;z-index:3;width:100%;max-width:var(--maxw);margin:0 auto;
-        padding:0 clamp(22px,5vw,64px) clamp(40px,7vh,80px)}
-  .watermark{position:absolute;z-index:2;top:clamp(60px,11vh,120px);right:clamp(16px,4vw,60px);
-        font-family:"Fraunces",serif;font-weight:300;font-size:clamp(120px,26vw,340px);line-height:.7;
-        color:rgba(247,240,228,.09);pointer-events:none;letter-spacing:-.04em}
-  .stop-meta{display:flex;align-items:center;gap:16px;font-family:"Space Mono",monospace;font-size:12px;
-        letter-spacing:.2em;text-transform:uppercase;color:var(--sand)}
-  .stop-meta .state{border:1px solid rgba(247,240,228,.5);padding:3px 9px;border-radius:1px;color:var(--cream)}
-  .coords{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.16em;color:var(--gold);margin-top:14px}
-  .stop h2{font-family:"Fraunces",serif;font-weight:340;font-size:clamp(46px,9vw,108px);line-height:.92;
-        letter-spacing:-.018em;margin:.06em 0 .04em}
-  .stop .region{font-family:"Fraunces",serif;font-style:italic;font-weight:340;font-size:clamp(18px,2.6vw,28px);color:var(--gold)}
-  .stop .leg{font-family:"Space Mono",monospace;font-size:clamp(11px,1.5vw,13px);letter-spacing:.08em;
-        color:#e7dcc9;margin-top:18px}
-  .stop .desc{font-size:clamp(15px,1.9vw,19px);max-width:54ch;color:#efe6d6;margin-top:14px;font-weight:350}
-
-  .tabs{display:flex;gap:clamp(14px,3vw,34px);margin-top:26px;flex-wrap:wrap}
-  .tabs button{background:none;border:none;cursor:pointer;color:rgba(247,240,228,.82);padding:8px 0 10px;
-        font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
-        position:relative;transition:color .35s}
-  .tabs button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ochre);transition:width .4s var(--ease)}
-  .tabs button.active{color:var(--cream)}
-  .tabs button.active::after{width:100%}
-  .panels{margin-top:18px;min-height:78px;max-width:52ch}
-  .panel{display:none;font-size:clamp(14px,1.8vw,18px);color:#f2ead9;font-weight:350}
-  .panel.active{display:block;animation:fade .5s var(--ease)}
-  .panel .k{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:5px}
-  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-  /* reveal */
-  .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-  .stop.seen .rv,.intro.seen .rv{opacity:1;transform:none}
-  .stop.seen .rv:nth-child(2){transition-delay:.08s}
-  .stop.seen .rv:nth-child(3){transition-delay:.14s}
-  .stop.seen .rv:nth-child(4){transition-delay:.2s}
-  .stop.seen .rv:nth-child(5){transition-delay:.26s}
-  .stop.seen .rv:nth-child(6){transition-delay:.32s}
-
-  /* ---------- OUTRO ---------- */
-  .outro{position:relative;background:var(--ink);color:var(--cream);overflow:hidden;
-        padding:clamp(90px,16vh,180px) clamp(22px,5vw,56px) clamp(46px,8vh,80px)}
-  .outro .glow{position:absolute;inset:0;z-index:0;opacity:.5;
-        background:radial-gradient(120% 90% at 80% 0%,rgba(196,99,44,.4),transparent 60%),
-                   radial-gradient(90% 80% at 0% 100%,rgba(31,93,84,.35),transparent 60%)}
-  .outro .in{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto}
-  .outro .eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-  .outro h2{font-family:"Fraunces",serif;font-weight:320;font-size:clamp(40px,8vw,104px);line-height:.96;
-        letter-spacing:-.02em;margin:.3em 0 .4em;max-width:14ch}
-  .outro h2 em{font-style:italic;color:var(--gold)}
-  .outro p{font-size:clamp(16px,2vw,20px);max-width:52ch;color:#e7dcc9;font-weight:350}
-  .recap{display:flex;flex-wrap:wrap;gap:clamp(22px,5vw,64px);margin:clamp(40px,7vh,72px) 0;
-        padding:30px 0;border-top:1px solid rgba(247,240,228,.2);border-bottom:1px solid rgba(247,240,228,.2)}
-  .recap .n{font-family:"Fraunces",serif;font-size:clamp(28px,4.4vw,46px);font-weight:360;line-height:1}
-  .recap .l{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin-top:7px}
-  .sign{font-family:"Fraunces",serif;font-style:italic;font-size:clamp(22px,3.4vw,38px);color:var(--cream)}
-  .foot{margin-top:clamp(40px,7vh,70px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
-        font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
-  .foot a{color:var(--gold);text-decoration:none}
-  .stop-in,.hero-in{text-shadow:0 1px 14px rgba(13,8,5,.6)}
-  .coords,.stop .region,.panel .k{color:#e6bd82}
-
-  /* ---------- credits ---------- */
-  .credits{margin-top:28px;font-size:14px;color:#e7dcc9}
-  .credits summary{cursor:pointer;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:8px 0}
-  .credits p{font-size:14px;margin:10px 0}
-  .credits ul{list-style:none;display:grid;gap:8px 32px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-  .credits a{color:#e6bd82}
-
-  /* ---------- access ---------- */
-  .skip{position:fixed;left:12px;top:-60px;z-index:9500;background:var(--ink);color:var(--cream);padding:12px 18px}
-  .skip:focus{top:12px}
-  :focus-visible{outline:3px solid #f2b35e;outline-offset:4px}
-  .intro :focus-visible,.rail :focus-visible{outline-color:var(--rust)}
-
-  @media(max-width:640px){
-    .routemap .lbl{display:none}
-    .routemap .lbl.key{display:block;font-size:30px}
-    .routemap .anchor{font-size:40px}
-    .routemap .compass{font-size:26px}
-    .routemap .route{stroke-width:5}
-    .routemap .dot{stroke-width:4}
+  @media(min-width:1000px){
+    .lead{grid-template-columns:1.15fr 1fr;align-items:end}
+    .split{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}
+    .map{position:sticky;top:26px;align-self:start;width:min(100%,calc((100svh - 56px)*1.098));margin-inline:auto}
+    .back{display:none}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+  @media(max-width:520px){
+    .tiles{gap:10px}.tile h3 button{padding:12px;font-size:21px}.more{padding:18px}
+    .more dl div{grid-template-columns:1fr;gap:0}
+    .wrap{width:calc(100% - 28px)}
+    .map{margin-inline:-14px;border-radius:0}
+    .sign{padding:9px 13px 6px;max-width:205px}.sign b{font-size:16px}.sign .far{font-size:17px;gap:10px}.sign small{font-size:14px}
+  }
+
+  /* ---------- ending ---------- */
+  .end{position:relative;padding:clamp(80px,14vh,150px) 0 44px;overflow:hidden}
+  .end::before{content:"";position:absolute;inset:0;opacity:.8;background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 27% 58%,#fff,transparent),radial-gradient(2px 2px at 44% 14%,#ffe9b0,transparent),
+    radial-gradient(1px 1px at 58% 41%,#fff,transparent),radial-gradient(1.5px 1.5px at 71% 19%,#fff,transparent),radial-gradient(1px 1px at 83% 52%,#fff,transparent),radial-gradient(2px 2px at 93% 28%,#fff,transparent);
+    background-size:520px 360px}
+  .end .wrap{position:relative}
+  .end p{font-size:20px;max-width:54ch;margin-top:24px;color:var(--soft)}
+  .end .by{font-weight:800;color:#fff}
+  .end footer{margin-top:64px;padding-top:22px;border-top:1px solid rgba(255,255,255,.22);font-size:16px}
+  .end footer p{font-size:16px;margin:0}
+  details{margin-top:14px}
+  summary{cursor:pointer;font-weight:800;padding:8px 0;width:max-content}
+  details ul{list-style:none;display:grid;gap:8px 30px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:10px}
+
+  /* tiles growing and shrinking */
+  ::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  ::view-transition-old(root){display:none}
+  ::view-transition-old(*),::view-transition-new(*){height:100%;width:100%;object-fit:cover;object-position:top;overflow:clip}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .tile.wait{opacity:1;transform:none}
+  }
 </style>
-<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<a class="skip" href="#stops">Skip to the stops</a>
-<div class="roadbar" aria-hidden="true"><i id="rbar"></i></div>
-<header class="mast">
-  <span class="mono">T&nbsp;×&nbsp;D · 2027</span>
-  <span class="mono now" id="nowlbl">Perth → Melbourne</span>
+<a class="skip" href="#route">Skip to the route</a>
+<div class="road" aria-hidden="true"><i id="road"></i></div>
+
+<header class="hero">
+  <img id="heroimg" src="images/hero-1920.jpg" srcset="images/hero-960.jpg 960w, images/hero-1920.jpg 1280w" sizes="100vw" fetchpriority="high" alt="Uluru glowing red at sunset">
+  <div class="wrap">
+    <h1>The Long<br>Way East</h1>
+    <p>Tim and D'arcy are driving from Perth to Melbourne in 2027, by way of the Red Centre and the Great Ocean Road.</p>
+    <ul class="facts"><li><b>5,400</b> km</li><li><b>12</b> stops</li><li><b>14</b> days</li><li><b>78</b> hours at the wheel</li></ul>
+    <a class="go" href="#route">See the route <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15M3.5 11 10 17.5 16.500 11" fill="none" stroke="currentColor" stroke-width="3.2"/></svg></a>
+  </div>
 </header>
-<nav class="rail" id="rail" aria-label="Stops"></nav>
 
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="bg"><img id="herimg" src="images/hero-1920.jpg" srcset="images/hero-960.jpg 960w, images/hero-1920.jpg 1280w" sizes="100vw" fetchpriority="high" alt="Uluru glowing red at sunset"></div>
-  <div class="hero-in">
-    <p class="kicker">West → East · The 2027 Crossing</p>
-    <h1 class="serif">The Long<br>Way <em>East</em></h1>
-    <p class="lede">Perth to Melbourne, the scenic way — through the Red Centre and down the Great Ocean Road.</p>
-    <p class="byline">A road trip by Tim &amp; D'arcy</p>
-    <div class="stats">
-      <div class="stat"><div class="n serif">≈5,400<span style="font-size:.5em"> km</span></div><div class="l">the long way</div></div>
-      <div class="stat"><div class="n serif">12</div><div class="l">stops</div></div>
-      <div class="stat"><div class="n serif">14</div><div class="l">days</div></div>
-      <div class="stat"><div class="n serif">WA·NT·SA·VIC</div><div class="l">coast to coast</div></div>
+<main class="route" id="route">
+  <div class="wrap">
+    <div class="lead">
+      <h2>We could fly it in four hours. We're driving for two weeks.</h2>
+      <p>The road goes north into the Red Centre, past rock older than the dinosaurs, then south to wine country and the coast. Point at the road (or tap it) to see how long each leg takes. Pick a number to open that stop.</p>
     </div>
+    <div class="split">
+      <div class="map" id="map">
+        <svg id="svg" role="group" aria-label="Map of Australia showing the route from Perth to Melbourne"></svg>
+        <div class="sign" id="sign" role="status"></div>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+    <noscript><p>The map and stops need JavaScript to load.</p></noscript>
   </div>
-  <div class="scrolls" aria-hidden="true">scroll to set off ↓</div>
-</section>
+</main>
 
-<!-- OVERVIEW + MAP -->
-<section class="intro" id="intro">
-  <p class="eyebrow rv">The plan</p>
-  <h2 class="serif rv">We could fly it in four hours. <em>So naturally, we're driving for two weeks.</em></h2>
-  <p class="body rv">From the Indian Ocean to the Southern, we point the bonnet east and take the long, deliberate way — up into the silence of the Red Centre, past stone older than the dinosaurs, then south to the wine, the coast, and the most beautiful road on earth. No filler. Just the stops worth crossing a continent for.</p>
-  <div class="mapwrap rv" id="mapwrap">
-    <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
-    <div class="maphd"><span>Fig. 01 — The Route</span><span>Indian Ocean ⟶ Southern Ocean</span></div>
-    <svg class="routemap" id="routemap" viewBox="0 0 1000 600" role="img" aria-label="Stylised map of the route across Australia"></svg>
-  </div>
-</section>
-
-<!-- STOPS render here -->
-<main id="stops"></main>
-
-<!-- OUTRO -->
-<section class="outro">
-  <div class="glow"></div>
-  <div class="in">
-    <p class="eyebrow">Journey's end</p>
-    <h2 class="serif">And that's <em>the plan.</em></h2>
-    <p>Nearly five and a half thousand kilometres, one continent, and two weeks to do it the slow, scenic, slightly ridiculous, perfect way. A new city at the far end, an old habit of wandering — and a whole lot of open road in between.</p>
-    <div class="recap">
-      <div><div class="n serif">≈5,400 km</div><div class="l">to drive</div></div>
-      <div><div class="n serif">12</div><div class="l">stops to make</div></div>
-      <div><div class="n serif">4</div><div class="l">states &amp; territories</div></div>
-      <div><div class="n serif">∞</div><div class="l">flat whites (est.)</div></div>
-    </div>
-    <p class="sign">— Tim &amp; D'arcy, est. 2026</p>
-    <div class="foot">
-      <span>long-way-east.vercel.app</span>
-      <span>Built by The Daly Creative · Photos from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></span>
-    </div>
-    <details class="credits">
-      <summary>Photo credits</summary>
-      <p>Photos have been resized, compressed and cropped to fit the page.</p>
-      <ul>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Ayers_rock_at_sunset_(47850034062).jpg" target="_blank" rel="noopener">Uluru at sunset</a> by scott1346 from Mechanicsville, MD, USA (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a>)</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Golden_reflection_at_dusk.jpg" target="_blank" rel="noopener">Perth</a> by Hourann Bosci (<a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener license">CC BY-SA 2.0</a>)</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Wave_Rock_Dam,_Hyden,_October_2020_01.jpg" target="_blank" rel="noopener">Wave Rock</a> by Calistemon (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a>)</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Super_Pit_Gold_Mine,_Kalgoorlie,_WA,_2023,_02.jpg" target="_blank" rel="noopener">Super Pit, Kalgoorlie</a> by Kgbo (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a>)</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Petermann_Ranges_(AU),_Uluru-Kata_Tjuta_National_Park,_Uluru,_Kuniya_Walk_--_2019_--_3674.jpg" target="_blank" rel="noopener">Uluru</a> by Dietmar Rabich (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a>)</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Lascar_Kata_Tjuta_(The_Olgas)_(4563011892).jpg" target="_blank" rel="noopener">Kata Tjuta</a> by Jorge Láscar from Australia (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a>)</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Lascar_View_of_Kings_Canyon_from_one_of_its_walls_(Rim_Walk)_-_Trees_on_the_gorge,_over_100m_below_(4562376843).jpg" target="_blank" rel="noopener">Kings Canyon</a> by Jorge Láscar from Australia (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a>)</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Sunset_at_Breakaways.jpg" target="_blank" rel="noopener">The Breakaways, Coober Pedy</a> by Sliverinverted (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a>)</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Wilpena_Pound_-_Aerial_View.jpg" target="_blank" rel="noopener">Wilpena Pound</a> by Cathcartw (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a>)</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Adelaide_Riverbank_Pedestrian_Bridge,_Adelaide,_Australia.jpg" target="_blank" rel="noopener">Riverbank Bridge, Adelaide</a> by Stu&#x27;s Images (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a>)</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Princetown_(AU),_Port_Campbell_National_Park,_Twelve_Apostles_--_2019_--_0930.jpg" target="_blank" rel="noopener">Twelve Apostles</a> by Dietmar Rabich (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a>)</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Loch_Ard_Gorge_on_the_Great_Ocean_Road_(500904145).jpg" target="_blank" rel="noopener">Loch Ard Gorge</a> by edwin.11 (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a>)</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Princes_Bridge_and_Melbourne_skyline,_southwest_view_20230219_1.jpg" target="_blank" rel="noopener">Melbourne</a> by DXR (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a>)</li>
-      </ul>
-    </details>
+<section class="end">
+  <div class="wrap">
+    <h2>And that's the plan.</h2>
+    <p>One continent, two weeks and nearly five and a half thousand kilometres, with a new city waiting at the far end. The number of flat whites is still being calculated.</p>
+    <p class="by">Tim &amp; D'arcy, est. 2026</p>
+    <footer>
+      <p>Built by <a href="https://thedalycreative.com/">The Daly Creative</a>. Distances and driving times are estimates, so check road conditions before you go.</p>
+      <details>
+        <summary>Photo and map credits</summary>
+        <p>Photos are from Wikimedia Commons and have been resized, compressed and cropped. Map outlines are from Natural Earth. Route data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, routed with OSRM.</p>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Ayers_rock_at_sunset_(47850034062).jpg">Uluru at sunset</a> by scott1346 from Mechanicsville, MD, USA (<a rel="license" href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Golden_reflection_at_dusk.jpg">Perth</a> by Hourann Bosci (<a rel="license" href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Wave_Rock_Dam,_Hyden,_October_2020_01.jpg">Wave Rock</a> by Calistemon (<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Super_Pit_Gold_Mine,_Kalgoorlie,_WA,_2023,_02.jpg">Super Pit, Kalgoorlie</a> by Kgbo (<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Petermann_Ranges_(AU),_Uluru-Kata_Tjuta_National_Park,_Uluru,_Kuniya_Walk_--_2019_--_3674.jpg">Uluru</a> by Dietmar Rabich (<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Lascar_Kata_Tjuta_(The_Olgas)_(4563011892).jpg">Kata Tjuta</a> by Jorge Láscar from Australia (<a rel="license" href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Lascar_View_of_Kings_Canyon_from_one_of_its_walls_(Rim_Walk)_-_Trees_on_the_gorge,_over_100m_below_(4562376843).jpg">Kings Canyon</a> by Jorge Láscar from Australia (<a rel="license" href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Sunset_at_Breakaways.jpg">The Breakaways, Coober Pedy</a> by Sliverinverted (<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Wilpena_Pound_-_Aerial_View.jpg">Wilpena Pound</a> by Cathcartw (<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Adelaide_Riverbank_Pedestrian_Bridge,_Adelaide,_Australia.jpg">Riverbank Bridge, Adelaide</a> by Stu&#x27;s Images (<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Princetown_(AU),_Port_Campbell_National_Park,_Twelve_Apostles_--_2019_--_0930.jpg">Twelve Apostles</a> by Dietmar Rabich (<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Loch_Ard_Gorge_on_the_Great_Ocean_Road_(500904145).jpg">Loch Ard Gorge</a> by edwin.11 (<a rel="license" href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>)</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Princes_Bridge_and_Melbourne_skyline,_southwest_view_20230219_1.jpg">Melbourne</a> by DXR (<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</li>
+        </ul>
+      </details>
+    </footer>
   </div>
 </section>
 
 <script>
+document.documentElement.classList.add('js');
+
+/* Every stop on the trip. "at" is [longitude, latitude].
+   "push" nudges the number off its true spot, in pixels, so close neighbours don't overlap.
+   "label" places the name: right, left, above or below the number. */
 const STOPS = [
- {key:'perth',short:'Perth',name:'Perth',region:'Western Australia · Departure',state:'WA',leg:'Start · loaded up on the Swan',co:'31.95°S · 115.86°E',mx:90,my:478,end:true,
-  desc:`The last flat white before the long quiet. We load the car on the banks of the Swan, watch the city glitter at dusk, and point the bonnet east — toward a horizon that won't change for two thousand kilometres.`,
-  stay:'COMO The Treasury — a heritage landmark turned grande-dame hotel inside the old city.',
-  taste:'Wildflower — native-led degustation under a glass rooftop. A proper send-off.',
-  miss:'Sunset over Kings Park, the whole skyline below and the desert ahead.'},
-
- {key:'waverock',short:'Wave Rock',name:'Wave Rock',region:'Hyden, Western Australia',state:'WA',leg:'↳ 340 km · ~4 hr from Perth',co:'32.44°S · 118.90°E',mx:188,my:462,
-  desc:`A 2.7-billion-year-old granite swell, fifteen metres high and frozen mid-break. Streaked ochre and grey by a million years of rain, it looks like the ocean we just left, turned to stone.`,
-  stay:'Wave Rock Resort — quiet cabins under wheatbelt stars, zero light pollution.',
-  taste:'A picnic at the rock — local sourdough, Margaret River cheese, a thermos of coffee.',
-  miss:'Hippo\u2019s Yawn and the ancient hand stencils at Mulka\u2019s Cave nearby.'},
-
- {key:'kalgoorlie',short:'Kalgoorlie',name:'Kalgoorlie',region:'The Goldfields, WA',state:'WA',leg:'↳ 360 km · ~4 hr from Hyden',co:'30.75°S · 121.47°E',mx:300,my:436,
-  desc:`Australia's gold-rush heart, still digging. The Super Pit is a man-made canyon you can see from space; at golden hour the terraced walls glow like the inside of a furnace. Last big town before the silence — after Laverton it's mostly dirt, with permits to sort before we go.`,
-  stay:'Quest Yelverton — modern apartments and a soft landing before the outback proper.',
-  taste:'The Palace Hotel — gold-era grandeur and a cold beer under pressed-tin ceilings.',
-  miss:'The Super Pit lookout at sunset — then the long road north begins.'},
-
- {key:'uluru',short:'Uluru',name:'Uluru',region:'The Red Centre, NT',state:'NT',leg:'↳ ~1,460 km · the Great Central Road, mostly unsealed',co:'25.34°S · 131.04°E',mx:520,my:250,
-  desc:`Nothing prepares you. A single mass of sandstone rising 348 metres from a dead-flat plain, changing colour by the minute — rust, blood-orange, deep violet. The spiritual heart of the continent, and the whole reason we're going the long way.`,
-  stay:'Longitude 131° — luxury tented pavilions with the Rock framed in your window at dawn.',
-  taste:'Tali Wiru — open-air fine dining on a dune, beneath the most stars you\u2019ll ever see.',
-  miss:'Bruce Munro\u2019s Field of Light, then sunrise from the Talinguru dunes.'},
-
- {key:'katatjuta',short:'Kata Tjuta',name:'Kata Tjuta',region:'The Olgas, NT',state:'NT',leg:'↳ 50 km · ~40 min from Uluru',co:'25.30°S · 130.74°E',mx:466,my:236,
-  desc:`Thirty-six rust-red domes — some taller than Uluru itself — split by sheer-walled gorges. The Valley of the Winds threads right between them: vast, wind-scoured, utterly silent. Otherworldly.`,
-  stay:'Stay on at Longitude 131° — Kata Tjuta is the day trip you\u2019ll never forget.',
-  taste:'Sounds of Silence — bush tucker and a lone didgeridoo as the domes go dark.',
-  miss:'The Valley of the Winds circuit at first light, before the heat arrives.'},
-
- {key:'kingscanyon',short:'Kings Canyon',name:'Kings Canyon',region:'Watarrka, NT',state:'NT',leg:'↳ 300 km · ~3.5 hr from Uluru',co:'24.26°S · 131.49°E',mx:506,my:186,
-  desc:`Hundred-metre sandstone walls drop sheer to a palm-filled oasis. The Rim Walk climbs into a lost world of weathered domes and the cool, green Garden of Eden — running water, in the dead centre of the desert.`,
-  stay:'Kings Canyon Resort — a sunset deck over the George Gill Range.',
-  taste:'Under a Desert Moon — outback fine dining, kangaroo fillet and a big Barossa red.',
-  miss:'The 6 km Rim Walk at dawn — beat the sun up the first climb.'},
-
- {key:'cooberpedy',short:'Coober Pedy',name:'Coober Pedy',region:'South Australia',state:'SA',leg:'↳ 740 km · the Stuart Highway south',co:'29.01°S · 134.75°E',mx:602,my:332,
-  desc:`The opal capital of the world, where half the town lives underground to dodge the heat. Above ground it's so lunar they film space films here. Below, it's cool, hushed, and faintly glittering.`,
-  stay:'The Underground Motel — sleep in a dugout carved from solid rock. Perfect silence.',
-  taste:'Umberto\u2019s — surprisingly serious Italian at the very edge of the desert.',
-  miss:'Fossick for your own opal, then catch the sunset over the Breakaways.'},
-
- {key:'flinders',short:'Flinders',name:'Flinders Ranges',region:'Wilpena Pound, SA',state:'SA',leg:'↳ 700 km · into the ancient ranges',co:'31.56°S · 138.60°E',mx:686,my:418,
-  desc:`An 800-million-year-old natural amphitheatre of mountains, cupping a valley you can only truly grasp from the air. Red gums, wild emus, and rock older than complex life on Earth.`,
-  stay:'Wilpena Pound Resort — eco-villas, or glamping tents pitched inside the Pound itself.',
-  taste:'The resort table — local saltbush lamb and native botanicals.',
-  miss:'A scenic flight over the Pound at golden hour. Do not skip this one.'},
-
- {key:'adelaide',short:'Adelaide',name:'Adelaide',region:'South Australia',state:'SA',leg:'↳ 430 km · back to the coast',co:'34.93°S · 138.60°E',mx:724,my:472,
-  desc:`Civilisation again — and a very good kind. A handsome city ringed by parklands, with the Barossa and Adelaide Hills on its doorstep. Time to wash off the red dust with cold riesling and proper coffee.`,
-  stay:'Eos by SkyCity — Adelaide\u2019s slick five-star on the riverbank.',
-  taste:'The Adelaide Central Market — graze your way through, then long lunch in the Hills.',
-  miss:'A day in the Barossa — Seppeltsfield, Penfolds, no rush, no plans.'},
-
- {key:'apostles',short:'Apostles',name:'Twelve Apostles',region:'Great Ocean Road, VIC',state:'VIC',leg:'↳ 680 km · onto the Great Ocean Road',co:'38.66°S · 143.10°E',mx:834,my:520,
-  desc:`Limestone stacks standing defiant in the Southern Ocean — gold at sunrise, silver in the spray. The road clings to cliffs and rainforest the whole way. Arguably the most beautiful drive on earth, and we saved it for last.`,
-  stay:'Alkina Lodge — architectural villas perched in the hills above the coast.',
-  taste:'Brae, Birregurra — one of Australia\u2019s great farm-to-table tables, just inland.',
-  miss:'Sunrise at the Apostles, then Gibson Steps down to the beach below.'},
-
- {key:'lochard',short:'Loch Ard',name:'Loch Ard Gorge',region:'The Otways, VIC',state:'VIC',leg:'↳ 5 min · along the coast',co:'38.64°S · 143.07°E',mx:866,my:540,
-  desc:`A hidden cove of turquoise water and sheer amber cliffs, named for a long-ago shipwreck. Inland, the Otway rainforest drips with tree ferns — and koalas doze in the gums at Kennett River.`,
-  stay:'Drop into Apollo Bay — wake to the sound of the surf.',
-  taste:'Apollo Bay seafood — fish and chips on the sand. The simplest luxury there is.',
-  miss:'The Maits Rest rainforest walk, and the koalas at Kennett River.'},
-
- {key:'melbourne',short:'Melbourne',name:'Melbourne',region:'Victoria · Arrival',state:'VIC',leg:'↳ 280 km · the coast road, then home',co:'37.81°S · 144.96°E',mx:910,my:502,end:true,
-  desc:`Five and a half thousand kilometres later, we roll into the laneways. Rooftop bars, the best coffee in the country, and the deep quiet of having crossed a continent the long way round. Home — the new one.`,
-  stay:'United Places, South Yarra — boutique suites beside the Botanic Gardens.',
-  taste:'Everywhere. Start with a negroni at Bar Margaux and figure the rest out from there.',
-  miss:'Nothing in particular. Just wander. You earned this city.'}
+ {key:'perth',name:'Perth',state:'WA',at:[115.86,-31.95],push:[0,0],label:'above',
+  text:"The last flat white before a lot of quiet. We load the car by the Swan, watch the city light up at dusk and head for a horizon that barely changes for two thousand kilometres.",
+  stay:"COMO The Treasury, a grand heritage hotel in the old part of the city.",
+  eat:"Wildflower, for native ingredients under a glass rooftop.",
+  see:"Sunset from Kings Park, with the whole skyline below."},
+ {key:'waverock',name:'Wave Rock',state:'WA',at:[118.90,-32.44],push:[0,0],label:'below',
+  text:"A granite wave fifteen metres high, frozen just before it breaks. It is 2.7 billion years old and striped in ochre and grey by the rain.",
+  stay:"Wave Rock Resort, with quiet cabins under wheatbelt stars.",
+  eat:"A picnic at the rock: sourdough, Margaret River cheese and a thermos of coffee.",
+  see:"Hippo's Yawn, and the ancient hand stencils at Mulka's Cave."},
+ {key:'kalgoorlie',name:'Kalgoorlie',state:'WA',at:[121.47,-30.75],push:[0,0],label:'right',
+  text:"A gold rush town that never stopped digging. The Super Pit is big enough to see from space. This is the last big town for a while: after Laverton it's mostly dirt road, with permits to sort before we go.",
+  stay:"Quest Yelverton, for a proper bed before the outback.",
+  eat:"The Palace Hotel, for a cold beer under pressed-tin ceilings.",
+  see:"The Super Pit lookout at sunset."},
+ {key:'uluru',name:'Uluru',state:'NT',at:[130.98,-25.24],push:[12,34],label:'right',note:'Great Central Road, mostly unsealed. Permits needed.',
+  text:"One piece of sandstone, 348 metres high, on a dead-flat plain. It shifts from rust to blood orange to violet as the light goes. It's the whole reason we're taking the long way.",
+  stay:"Longitude 131°, where the Rock fills your window at dawn.",
+  eat:"Tali Wiru, dinner on a dune under an absurd number of stars.",
+  see:"Bruce Munro's Field of Light, then sunrise from the Talinguru dunes."},
+ {key:'katatjuta',name:'Kata Tjuta',state:'NT',at:[130.74,-25.35],push:[-30,-10],label:'left',
+  text:"Thirty-six red domes split by sheer gorges. The tallest stands higher than Uluru, and the Valley of the Winds walk runs right between them.",
+  stay:"Another night at Longitude 131°. This one is a day trip.",
+  eat:"Sounds of Silence, bush tucker outdoors as the domes go dark.",
+  see:"The Valley of the Winds at first light, before the heat arrives."},
+ {key:'kingscanyon',name:'Kings Canyon',state:'NT',at:[131.51,-24.25],push:[12,-18],label:'right',
+  text:"Sandstone walls drop a hundred metres to a gorge full of palms. The Rim Walk climbs past weathered domes to the Garden of Eden, a waterhole in the middle of the desert.",
+  stay:"Kings Canyon Resort, with a sunset deck facing the George Gill Range.",
+  eat:"Under a Desert Moon, for kangaroo fillet and a big Barossa red.",
+  see:"The 6 km Rim Walk at dawn, to beat the sun up the first climb."},
+ {key:'cooberpedy',name:'Coober Pedy',state:'SA',at:[134.75,-29.01],push:[0,0],label:'left',
+  text:"The opal capital of the world, where half the town lives underground to dodge the heat. Up top it looks so much like the moon that they film space movies here.",
+  stay:"The Underground Motel, in a room dug out of solid rock.",
+  eat:"Umberto's, surprisingly serious Italian at the edge of the desert.",
+  see:"Fossick for an opal, then watch the sun set over the Breakaways."},
+ {key:'flinders',name:'Flinders Ranges',state:'SA',at:[138.60,-31.53],push:[0,0],label:'right',
+  text:"Wilpena Pound is a giant natural bowl of mountains, 800 million years in the making. There are red gums and wild emus, and you only see its real shape from the air.",
+  stay:"Wilpena Pound Resort, in a room or a glamping tent.",
+  eat:"Saltbush lamb and native flavours at the resort.",
+  see:"A scenic flight over the Pound late in the day. Don't skip this one."},
+ {key:'adelaide',name:'Adelaide',state:'SA',at:[138.60,-34.93],push:[0,0],label:'left',
+  text:"Back to civilisation, and a very good version of it. The city is ringed by parklands, with the Barossa and the Adelaide Hills close by. Time to swap red dust for cold riesling.",
+  stay:"Eos by SkyCity, a sleek five-star on the riverbank.",
+  eat:"Graze through the Central Market, then a long lunch in the Hills.",
+  see:"A slow day in the Barossa, with Seppeltsfield and Penfolds on the list."},
+ {key:'apostles',name:'Twelve Apostles',state:'VIC',at:[143.10,-38.66],push:[-24,16],label:'left',
+  text:"Limestone stacks holding out against the Southern Ocean, gold at sunrise and silver in the spray. The Great Ocean Road clings to cliffs and rainforest the whole way.",
+  stay:"Alkina Lodge, architect-designed villas in the hills above the coast.",
+  eat:"Brae in Birregurra, one of Australia's great farm restaurants.",
+  see:"Sunrise at the Apostles, then Gibson Steps down to the beach."},
+ {key:'lochard',name:'Loch Ard Gorge',state:'VIC',at:[143.07,-38.64],push:[22,36],label:'below',
+  text:"A hidden cove of turquoise water between tall amber cliffs, named after a shipwreck. Further on, the Otway rainforest drips with tree ferns and koalas doze at Kennett River.",
+  stay:"Apollo Bay, close enough to hear the surf.",
+  eat:"Fish and chips on the sand at Apollo Bay.",
+  see:"The Maits Rest rainforest walk, and the Kennett River koalas."},
+ {key:'melbourne',name:'Melbourne',state:'VIC',at:[144.96,-37.81],push:[14,-10],label:'above',
+  text:"Five and a half thousand kilometres later, we roll into the laneways. There are rooftop bars, very good coffee and nowhere else we need to be. Home, the new one.",
+  stay:"United Places in South Yarra, beside the Botanic Gardens.",
+  eat:"Start with a negroni at Bar Margaux and work the rest out from there.",
+  see:"Nothing in particular. Just wander."}
 ];
 
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Roads, distances and driving hours into each stop, plus state outlines. */
+const ROADS = {
+ "waverock":{"km":336,"hr":4.17,"d":"M86.3 586.3L89.6 587.9L90.7 590.2L92.2 590.2L96.8 593.1L99.9 593.8L107.0 598.2L110.2 598.2L119.5 595.8L120.0 596.5L125.2 596.5L125.8 597.4L127.9 597.6L134.1 596.5L136.7 599.8L142.9 599.8L143.4 600.7L145.6 601.2L154.7 600.7L158.0 599.3"},
+ "kalgoorlie":{"km":360,"hr":4.3,"d":"M158.0 599.3L158.4 597.2L160.5 596.0L160.9 594.1L164.8 590.2L169.3 583.9L172.8 576.9L172.5 568.4L175.6 569.0L184.1 568.4L192.5 566.3L196.7 566.1L200.3 564.7L205.3 561.0L211.8 559.9L218.6 554.5"},
+ "uluru":{"km":1460,"hr":29.92,"d":"M218.6 554.5L217.5 549.0L215.7 547.5L214.8 544.1L211.1 538.7L211.4 534.9L208.2 526.7L213.7 520.9L214.7 514.1L216.5 509.9L216.0 505.2L220.4 506.2L227.4 504.0L231.6 501.5L237.1 496.5L240.2 497.3L241.0 498.2L241.1 495.8L247.6 489.1L251.5 482.4L255.7 479.6L269.2 479.6L271.6 478.3L276.4 477.5L280.4 474.4L284.1 473.0L284.9 471.8L285.7 466.5L290.0 459.9L293.7 459.1L298.6 456.3L301.7 456.0L306.4 456.8L314.6 452.8L318.3 450.3L321.9 445.5L329.5 439.8L331.7 435.2L338.8 432.5L339.7 430.3L342.6 430.0L347.7 424.8L352.8 422.2L354.9 417.6L366.5 410.8L371.2 409.6L376.9 404.2L380.0 403.8L385.6 406.5L393.8 397.7L398.4 398.9L400.8 398.5L404.5 400.7L405.5 402.7L408.8 404.0L419.3 404.1L431.6 407.3L436.3 410.4L436.3 411.7L442.1 411.6L443.3 410.3L442.9 408.7"},
+ "katatjuta":{"km":39,"hr":0.53,"d":"M442.9 408.7L443.3 410.3L442.1 411.6L437.2 411.8"},
+ "kingscanyon":{"km":341,"hr":4.04,"d":"M437.2 411.8L442.1 411.6L443.3 410.3L443.1 408.3L450.6 407.8L456.9 408.8L463.9 411.8L466.8 408.8L469.9 406.8L471.2 406.9L473.0 405.2L474.8 393.3L473.7 391.8L471.5 389.8L469.4 389.5L466.8 387.8L461.5 386.6L455.4 382.5"},
+ "cooberpedy":{"km":756,"hr":8.41,"d":"M455.4 382.5L461.5 386.6L471.5 389.8L474.5 392.9L476.8 391.3L480.0 390.7L486.3 390.9L488.9 391.8L495.9 391.5L494.8 395.0L495.5 409.6L495.1 412.5L495.9 415.6L495.6 419.0L497.3 422.3L497.6 424.6L495.2 428.9L495.0 435.6L498.4 450.8L503.6 461.2L514.5 475.7L516.8 481.4L519.1 494.8L521.5 498.2L524.6 499.9L529.6 505.9L530.5 508.2L531.8 508.5"},
+ "flinders":{"km":699,"hr":8.29,"d":"M531.8 508.5L535.2 510.9L536.7 513.5L538.1 520.8L540.9 524.9L540.6 531.0L542.3 535.4L542.4 539.3L545.5 544.2L546.9 551.1L550.6 556.4L553.8 558.3L557.3 562.9L559.5 564.3L570.1 567.4L580.3 568.1L582.4 570.8L587.7 575.0L588.6 578.6L591.8 581.8L595.4 588.6L595.4 591.2L599.2 597.1L603.4 601.0L604.9 601.3L607.7 600.0L608.3 597.5L610.0 596.5L612.2 593.0L615.4 590.4L615.8 588.9L619.4 584.4L620.7 580.5L623.8 577.6L623.6 575.1L622.7 575.2"},
+ "adelaide":{"km":458,"hr":5.64,"d":"M622.7 575.2L623.6 575.1L623.8 577.6L620.7 580.5L619.4 584.4L615.8 588.9L615.4 590.4L612.2 593.0L609.5 596.8L611.5 599.2L611.8 603.3L610.8 604.8L614.0 610.2L613.8 613.7L615.6 617.5L614.8 621.6L612.1 621.2L612.9 622.6L612.1 625.8L613.7 628.7L613.9 631.3L612.3 638.7L613.6 641.1L612.1 645.5L616.7 652.4L620.6 656.4L622.4 660.9L621.8 662.6L622.6 665.2"},
+ "apostles":{"km":671,"hr":8.5,"d":"M622.6 665.2L628.3 668.6L630.4 668.6L631.9 670.1L639.7 670.9L641.6 672.5L646.5 678.3L650.2 680.8L653.9 687.7L658.6 691.9L661.2 692.6L663.7 695.8L664.2 706.2L670.3 713.1L672.9 718.7L680.9 719.0L686.4 720.9L692.6 728.0L693.3 732.1L695.3 733.4L695.2 735.7L709.0 742.3L710.0 744.5L710.6 750.4L712.8 751.2L714.2 753.9L716.5 755.2L716.5 756.7L720.6 758.3L720.4 759.6L722.1 759.9L728.8 763.9"},
+ "lochard":{"km":4,"hr":0.07,"d":"M728.8 763.9L728.1 763.4"},
+ "melbourne":{"km":284,"hr":4.47,"d":"M728.1 763.4L730.0 764.8L730.6 764.3L731.8 765.0L732.5 766.2L735.6 764.5L736.5 767.1L738.1 766.6L739.0 767.2L740.0 766.0L741.9 767.1L742.5 765.9L746.8 764.2L750.6 759.2L754.0 757.7L756.2 755.4L757.5 755.4L757.8 753.0L756.7 752.2L758.1 748.1L769.3 741.8L772.6 741.4"}
+};
+const STATES = {
+ "Western Australia":"M22.0 427.5L23.2 430.2L22.6 431.3L18.0 423.1L16.7 417.4L18.5 416.1L22.0 425.7L22.0 427.5ZM396.3 428.8L396.3 579.5L374.2 589.4L365.0 591.6L356.6 594.6L343.8 595.9L328.7 594.4L323.5 595.5L315.3 601.0L308.2 603.9L296.2 611.0L287.1 613.0L284.0 614.5L281.3 617.5L275.2 629.9L270.1 636.2L266.7 638.4L263.3 638.1L259.6 640.3L256.3 637.9L249.5 637.7L234.7 640.4L232.6 637.3L217.1 636.0L203.2 637.2L193.8 639.6L188.9 638.9L180.5 639.9L175.4 643.3L171.0 650.3L166.2 652.7L157.9 653.3L140.0 666.7L133.6 668.5L126.9 669.6L116.6 667.9L101.8 666.7L89.3 661.6L83.2 654.5L79.4 651.8L72.6 648.6L69.1 649.6L66.2 647.3L65.4 641.9L65.9 627.7L70.3 631.1L74.5 631.0L78.2 628.2L82.1 619.2L80.6 605.3L81.5 603.4L82.7 602.7L83.1 598.3L83.4 584.7L82.5 579.5L76.8 569.2L73.0 560.2L70.2 556.1L67.9 549.5L65.3 535.8L64.7 527.3L65.1 519.7L62.7 512.0L57.3 504.8L56.4 502.2L56.4 499.4L55.1 496.1L46.3 483.9L44.8 469.7L43.1 464.5L35.6 451.3L26.7 439.9L23.2 433.6L23.8 433.4L26.5 435.3L27.3 430.9L31.8 440.4L32.6 443.6L36.2 444.6L38.6 442.1L39.0 437.6L32.8 431.4L31.0 426.1L28.2 421.2L28.2 419.5L29.5 418.2L31.6 418.9L35.7 424.3L35.0 430.2L35.9 432.2L36.9 433.0L39.0 429.2L39.6 429.5L41.1 435.7L42.3 437.3L44.6 439.2L47.5 436.5L47.5 424.9L42.3 416.8L34.7 401.7L32.3 394.2L28.7 387.4L28.8 379.4L30.4 372.4L36.7 360.5L37.6 347.1L35.0 339.8L37.6 331.7L41.5 321.3L45.4 318.4L45.8 320.5L44.6 327.7L46.3 331.5L45.8 335.7L49.6 334.2L51.4 332.0L56.7 321.4L59.2 318.3L62.7 315.9L76.8 309.5L89.9 297.3L106.3 287.3L116.5 287.0L120.1 288.9L122.8 289.1L129.3 287.0L141.5 279.9L154.5 276.9L162.8 269.9L174.2 271.0L178.5 268.9L188.6 267.6L194.2 265.8L207.5 259.5L211.8 256.2L215.5 252.0L219.2 246.3L227.2 229.7L231.3 227.5L239.3 220.0L239.6 218.0L236.7 216.2L234.6 205.1L234.9 198.9L237.3 194.2L241.3 189.8L243.5 189.1L248.1 185.0L252.8 175.6L254.0 175.7L258.1 187.0L261.0 191.6L263.8 198.3L268.0 204.4L269.1 196.4L268.7 191.4L269.3 190.8L270.4 191.2L273.6 193.9L274.3 193.8L274.3 190.5L275.3 188.4L274.9 187.0L273.1 187.1L266.3 177.1L268.4 176.6L269.5 175.1L270.0 173.2L269.0 170.0L270.0 168.9L271.9 169.2L275.0 174.2L276.3 173.7L277.4 171.7L279.3 171.1L281.4 171.5L285.4 174.4L296.5 174.8L294.1 173.1L289.0 173.0L287.9 172.0L287.5 169.5L288.1 167.6L288.5 166.9L291.9 167.1L292.7 162.5L293.6 160.7L293.6 159.0L292.6 159.4L290.2 163.4L287.3 157.7L288.7 150.7L290.2 150.2L291.5 150.8L294.6 147.2L294.6 144.9L301.2 148.3L302.3 150.0L303.4 149.4L303.6 145.8L299.7 145.9L298.1 141.9L302.4 139.5L302.8 137.8L310.3 140.8L310.9 138.1L307.6 136.2L307.5 134.3L306.1 132.2L306.1 130.1L308.2 128.3L308.6 126.6L312.2 125.9L313.8 124.5L315.6 124.0L316.0 118.5L316.7 118.0L318.5 118.9L317.5 125.2L318.2 125.1L319.3 122.9L321.2 123.6L321.9 127.0L322.9 127.5L324.2 124.9L326.0 124.3L325.9 121.0L328.1 114.2L326.7 110.6L328.3 110.1L329.8 111.2L331.6 115.5L332.5 114.8L333.1 112.8L335.0 111.7L338.9 115.4L341.5 113.5L343.9 110.0L343.8 105.6L346.8 104.4L349.2 105.3L351.4 107.7L356.0 109.4L359.8 112.0L364.9 116.3L370.0 124.0L376.9 130.0L377.3 131.1L374.5 140.0L374.3 146.4L375.3 145.9L376.3 143.6L378.6 145.5L378.8 144.1L376.7 140.4L376.8 138.8L383.9 132.0L387.6 131.8L396.3 134.2L396.3 428.8Z",
+ "Northern Territory":"M396.3 428.8L396.3 134.2L397.6 134.6L400.1 137.3L400.4 140.7L401.3 141.9L401.7 135.2L402.5 134.2L407.1 135.9L411.2 141.3L411.6 139.9L410.7 135.7L411.3 133.7L416.2 133.1L414.0 132.1L410.5 128.3L412.7 125.9L410.6 126.0L405.2 121.6L407.1 116.8L410.8 112.2L413.0 110.6L416.0 99.9L418.3 98.0L423.0 96.6L425.9 92.7L423.0 88.6L423.8 83.6L427.3 81.6L429.2 76.4L430.5 75.7L434.4 75.4L434.5 69.6L435.7 69.0L437.2 69.6L438.1 71.3L440.3 73.0L441.0 72.1L440.4 68.0L443.9 67.3L443.9 63.9L444.5 63.3L448.6 62.9L450.3 60.0L451.5 63.8L453.7 65.6L460.5 65.6L464.3 64.4L468.5 65.7L473.0 63.2L475.8 64.6L476.7 66.0L477.4 62.9L479.0 61.8L480.7 61.2L483.8 61.5L481.9 59.2L481.8 53.9L482.9 48.9L478.2 44.8L473.5 44.1L470.1 45.0L468.7 44.3L465.7 41.0L462.8 39.8L462.5 38.9L466.1 36.5L467.4 37.0L470.7 40.0L471.6 39.8L473.2 37.2L480.1 41.5L483.1 45.1L487.2 42.1L489.6 42.5L491.2 43.7L494.9 50.4L499.0 51.0L503.1 53.4L511.9 53.8L519.7 58.4L524.0 59.6L526.8 59.8L531.4 57.8L534.3 60.9L538.4 63.4L542.9 64.1L546.0 61.7L550.7 59.8L558.6 53.5L559.5 53.6L557.6 55.7L557.4 56.9L558.9 57.4L558.7 58.0L554.3 62.2L554.4 63.8L555.3 64.6L559.9 62.3L561.5 63.3L562.1 67.0L563.3 69.4L567.5 69.7L569.1 66.3L568.2 63.4L567.2 62.8L571.8 56.9L574.1 57.1L575.7 61.8L578.3 64.2L581.0 64.0L582.5 64.7L583.7 67.5L574.0 79.0L573.5 80.3L575.3 84.8L572.2 90.7L571.0 91.0L568.3 88.4L559.6 92.8L559.7 101.2L561.1 106.1L558.6 115.2L555.3 118.8L547.3 131.2L548.4 135.6L550.3 137.7L557.4 141.9L566.2 148.3L568.2 152.7L575.1 156.3L576.5 155.5L577.9 155.8L577.8 159.7L579.8 161.3L585.0 160.9L592.0 165.9L601.5 170.3L608.5 178.8L608.5 428.8L396.3 428.8ZM583.3 115.9L583.3 117.7L582.4 118.9L576.6 118.6L569.2 116.8L571.4 114.5L571.3 107.6L573.9 105.7L575.1 103.8L576.8 102.6L577.9 102.7L578.2 106.0L579.2 107.1L580.3 107.0L581.3 104.6L582.7 106.6L579.9 109.7L579.0 114.2L582.2 116.4L583.3 115.9ZM433.5 51.3L434.1 53.4L431.7 53.9L427.3 52.2L421.6 53.6L420.8 52.6L421.5 49.8L423.1 50.2L424.5 49.2L424.2 46.1L423.4 44.4L425.7 41.3L427.8 40.7L430.6 49.7L433.5 51.3ZM454.6 41.9L456.1 43.3L454.4 45.2L454.2 47.3L452.4 47.2L450.3 50.6L442.2 56.3L435.0 51.4L431.9 48.1L429.8 43.6L428.5 37.5L429.3 36.5L434.4 41.7L437.6 41.9L441.3 39.9L443.9 40.6L448.5 38.2L449.7 36.8L453.7 40.1L454.6 41.9ZM578.6 32.4L579.7 32.1L578.8 36.9L575.4 41.8L573.7 43.4L573.6 42.2L574.5 41.2L578.1 36.0L578.6 32.4Z",
+ "South Australia":"M396.3 579.5L396.3 428.8L679.3 428.8L679.9 641.7L678.5 640.7L678.5 748.3L670.5 747.2L664.9 743.7L660.7 737.0L650.6 726.5L649.5 721.6L652.3 711.0L649.3 703.3L645.0 696.1L637.9 688.9L633.0 685.3L631.3 682.4L633.7 682.9L634.7 681.4L636.3 680.9L637.5 682.9L638.9 683.2L639.0 679.9L639.7 678.3L638.7 677.0L636.6 676.2L630.1 680.0L629.1 681.3L626.7 681.3L620.8 684.0L612.8 683.3L614.4 679.9L617.9 675.7L620.5 667.7L620.0 660.8L610.6 645.1L606.6 652.6L605.5 659.8L601.2 670.8L595.7 670.5L588.3 673.3L582.2 673.4L585.2 664.8L594.1 664.7L596.5 656.4L595.7 650.6L596.6 644.8L600.2 636.8L603.3 632.7L606.9 629.4L605.0 619.4L606.7 618.5L608.3 616.6L606.4 608.0L603.4 602.9L603.6 609.4L600.9 613.5L595.3 619.2L593.3 625.5L590.5 630.8L588.0 632.7L583.4 634.0L576.3 637.8L571.5 641.4L564.2 651.9L558.8 658.1L561.3 665.6L560.6 666.6L556.4 663.4L553.0 665.4L549.1 660.6L545.4 657.6L543.2 655.9L540.6 656.1L540.8 654.8L542.8 653.5L546.7 656.4L548.3 656.0L542.9 639.5L535.1 630.7L534.1 625.9L532.8 622.8L531.1 620.9L528.5 619.1L521.3 618.5L518.2 613.6L516.5 607.4L519.5 607.0L520.0 605.1L519.7 602.2L512.5 598.5L509.1 594.7L506.3 593.1L503.6 592.5L495.6 592.5L484.8 586.5L482.3 586.3L474.6 588.2L472.0 587.8L460.4 579.6L452.7 575.7L446.8 574.3L438.3 577.2L422.9 576.5L396.3 579.5ZM606.8 686.3L609.6 687.0L611.4 689.6L610.1 690.9L604.6 690.0L600.7 690.8L599.6 691.9L598.8 694.2L595.5 695.5L593.9 694.1L589.8 693.0L588.4 694.5L585.5 694.1L582.8 694.7L579.1 694.4L574.1 690.6L576.4 686.9L592.8 682.7L598.7 683.5L599.9 684.4L599.0 686.6L604.6 687.2L606.8 686.3Z",
+ "Queensland":"M608.5 428.8L608.5 178.8L614.3 183.1L620.4 185.0L623.2 184.7L627.8 186.9L632.3 187.9L634.7 191.0L635.7 195.0L637.9 199.3L642.5 200.7L648.3 204.9L653.2 206.8L656.5 209.2L660.6 209.2L667.7 207.1L675.2 201.6L678.4 191.0L684.4 181.2L686.1 176.4L689.0 166.0L688.5 161.6L689.9 153.7L694.0 139.1L691.6 123.6L693.3 115.2L690.6 109.2L690.4 105.8L694.5 91.6L693.7 83.2L697.7 78.8L701.0 79.5L701.2 77.8L699.3 73.6L695.2 71.2L695.5 67.5L699.8 57.6L701.9 59.7L701.7 55.5L706.1 39.0L706.8 30.3L710.5 28.7L713.6 24.0L715.7 24.0L717.1 25.1L715.9 28.4L719.9 32.0L721.2 34.8L722.6 39.9L723.4 53.5L726.1 56.1L730.6 57.0L728.9 62.7L729.0 66.3L732.4 68.8L733.2 71.4L735.9 75.2L735.8 77.7L737.2 80.9L738.9 92.7L740.3 96.4L739.3 104.3L744.3 120.4L749.1 123.4L752.5 121.6L755.0 119.2L761.2 117.3L763.8 120.6L765.3 124.2L780.4 136.1L779.5 140.2L780.5 146.3L780.0 150.3L781.8 156.2L782.4 161.0L784.4 165.6L783.6 174.9L786.6 180.7L791.4 187.4L795.1 188.3L794.9 192.4L798.3 200.7L800.1 207.4L797.7 221.7L797.9 224.3L802.4 230.6L805.0 231.7L804.2 239.3L808.5 245.6L816.7 249.8L820.8 250.3L824.0 253.9L827.3 254.5L830.6 253.5L832.8 256.1L834.6 260.0L838.3 263.9L840.9 264.6L842.4 266.5L846.3 267.3L853.0 272.3L856.8 272.9L858.5 273.8L862.3 277.7L865.2 282.7L863.3 283.0L861.6 282.4L860.5 285.3L863.0 289.5L869.4 295.4L872.8 299.8L875.7 309.1L878.6 311.8L878.8 316.7L880.3 323.6L882.0 329.8L884.5 334.6L887.3 333.3L890.9 337.5L891.6 336.7L890.1 331.1L891.1 327.8L892.0 327.4L893.3 327.3L897.0 332.8L904.3 337.7L905.2 337.6L904.9 333.1L906.2 332.7L909.5 338.2L910.0 354.1L911.4 361.5L918.7 370.2L926.9 376.2L931.4 376.9L934.7 379.1L936.4 381.2L941.7 391.7L949.4 397.1L950.5 401.4L954.1 407.7L957.3 409.6L960.2 413.8L960.4 420.6L961.9 424.0L966.2 427.9L964.2 436.9L966.1 454.8L965.0 460.4L971.4 475.6L973.0 483.0L974.4 485.6L971.3 488.0L966.8 488.6L965.1 491.1L958.6 490.4L956.4 491.2L953.0 489.5L952.1 490.3L950.3 488.7L948.4 490.8L937.9 495.9L938.8 498.6L940.3 500.4L939.3 504.9L937.1 506.2L935.3 506.1L934.5 507.5L933.0 506.8L932.3 505.2L928.2 507.0L927.6 509.1L924.4 511.9L923.0 511.0L922.2 507.7L920.5 505.5L917.9 504.3L914.7 500.5L908.3 498.7L902.6 499.0L899.5 496.7L895.0 496.5L883.9 498.0L882.0 496.7L880.0 497.1L878.1 499.1L869.8 504.9L867.3 508.2L679.3 508.2L679.3 428.8L608.5 428.8ZM968.9 395.4L969.3 400.1L970.7 401.8L970.5 404.0L965.6 415.9L963.5 422.9L962.4 421.6L961.7 416.9L963.5 411.7L963.2 407.5L966.7 404.2L968.0 400.3L966.7 397.9L965.7 397.4L967.5 395.4L968.9 395.4ZM920.5 365.2L922.1 368.5L920.7 369.9L919.4 369.0L915.9 363.4L916.5 361.6L920.8 363.4L920.5 365.2ZM645.9 174.6L648.5 177.7L645.3 178.1L642.2 181.6L641.3 181.3L640.4 182.6L638.8 183.2L635.8 183.7L635.6 183.0L635.9 180.7L637.5 178.1L639.0 176.5L645.9 174.6Z",
+ "Tasmania":"M852.4 855.3L852.2 859.3L851.2 859.1L850.9 855.9L848.7 854.0L850.0 852.9L849.4 851.5L844.9 859.2L844.6 863.9L842.6 867.5L842.3 869.8L843.9 883.0L839.3 884.6L836.0 879.3L837.0 878.3L839.0 878.9L839.6 876.9L834.3 874.7L833.4 875.6L833.4 878.7L831.4 879.7L830.4 876.0L827.8 873.3L829.0 876.9L828.4 879.2L826.9 880.7L826.5 884.5L824.8 885.6L820.7 882.9L820.5 884.6L822.6 886.1L817.8 895.0L813.7 894.7L810.1 892.3L801.6 892.4L798.2 893.3L796.7 889.6L797.0 888.8L802.5 888.2L802.1 887.2L796.6 886.1L794.2 886.5L792.5 885.3L787.0 878.0L785.1 876.9L779.9 866.7L778.3 858.4L782.4 861.3L784.6 865.4L786.0 862.6L785.8 861.7L782.1 858.4L781.4 856.2L780.5 857.4L779.1 857.5L779.7 855.2L779.2 852.9L771.6 842.9L768.1 836.2L765.2 825.4L766.9 817.2L774.6 820.2L780.3 819.8L781.8 821.3L786.2 822.3L793.0 826.5L804.7 830.2L810.7 829.6L814.2 827.9L817.2 830.3L817.4 827.4L820.5 825.7L828.3 824.7L831.5 825.9L835.4 821.8L841.3 822.5L843.6 820.0L845.1 820.1L849.4 822.0L851.2 824.5L851.7 835.1L851.1 847.5L851.8 850.4L851.5 853.4L852.4 855.3ZM854.3 809.1L855.5 810.8L853.9 812.3L852.7 812.6L851.9 810.9L846.8 811.3L844.8 810.1L844.6 809.5L845.7 808.8L849.0 808.9L852.0 807.5L854.3 809.1ZM850.3 802.0L852.0 803.2L851.7 804.0L846.8 806.3L841.8 799.8L842.1 798.6L841.4 796.9L839.9 797.0L838.8 796.0L840.5 794.9L842.8 792.1L844.3 793.0L848.5 797.8L851.4 799.0L851.2 801.1L850.3 802.0ZM752.8 793.7L752.5 796.1L753.3 798.2L752.6 800.0L750.8 801.5L747.6 802.6L747.3 799.0L746.2 796.9L746.7 792.5L748.6 790.3L748.8 788.4L750.0 788.3L752.2 789.8L752.8 793.7Z",
+ "Victoria":"M678.5 748.3L678.5 640.7L690.3 645.4L693.1 645.6L697.2 643.5L701.1 643.7L706.5 645.2L708.8 646.5L710.6 649.1L711.6 649.4L712.9 656.3L716.3 661.1L717.4 661.3L720.3 656.4L721.1 656.1L723.1 657.9L731.6 660.0L734.1 661.4L736.0 671.5L739.2 673.2L740.2 674.4L740.2 675.7L743.3 677.9L753.8 683.8L756.8 686.4L762.4 693.4L765.8 695.8L768.8 696.8L771.6 696.3L772.8 695.5L772.2 692.9L773.8 690.4L783.8 689.1L787.5 689.9L792.8 692.9L802.3 695.0L804.8 694.9L808.3 693.3L811.1 693.6L818.3 696.2L821.9 696.3L823.1 694.8L824.5 694.5L828.4 695.3L830.4 692.8L831.6 692.3L833.4 693.1L838.7 692.3L842.7 694.0L843.7 694.7L849.0 710.1L847.5 714.1L849.4 714.8L890.2 733.2L889.9 734.0L887.0 734.5L879.3 740.4L875.0 741.2L866.6 740.9L850.5 742.0L841.4 744.7L835.6 747.9L830.1 752.3L817.4 764.0L807.4 765.3L804.1 765.0L802.3 765.7L802.3 767.2L805.1 770.1L807.2 768.2L808.2 768.7L808.6 774.6L806.6 776.8L805.2 776.2L803.2 772.0L800.9 769.4L798.8 768.5L795.6 770.3L792.2 764.1L787.9 763.8L783.0 760.6L784.5 757.5L786.4 756.9L784.8 752.9L780.5 752.7L778.1 756.6L772.6 759.7L766.9 755.5L771.5 755.6L775.2 751.9L776.4 748.9L773.2 745.2L771.0 743.8L759.3 750.1L763.9 750.6L765.7 752.0L762.8 754.0L757.8 755.7L752.4 758.7L745.6 765.0L739.1 768.2L731.8 766.1L728.4 763.5L722.6 761.8L713.6 756.7L711.0 756.3L707.3 757.0L701.1 754.0L696.3 753.6L693.3 756.7L689.3 756.1L684.3 751.0L678.5 748.3Z",
+ "New South Wales":"M679.9 641.7L679.3 508.2L867.3 508.2L869.8 504.9L878.1 499.1L880.0 497.1L882.0 496.7L883.9 498.0L895.0 496.5L899.5 496.7L902.6 499.0L908.3 498.7L914.7 500.5L917.9 504.3L920.5 505.5L922.2 507.7L923.0 511.0L924.4 511.9L927.6 509.1L928.2 507.0L932.3 505.2L933.0 506.8L934.5 507.5L935.3 506.1L937.1 506.2L939.3 504.9L940.3 500.4L938.8 498.6L937.9 495.9L948.4 490.8L950.3 488.7L952.1 490.3L953.0 489.5L956.4 491.2L958.6 490.4L965.1 491.1L966.8 488.6L971.3 488.0L974.4 485.6L975.8 488.1L975.7 495.9L976.8 499.6L976.5 504.4L973.2 509.6L970.5 515.9L970.4 521.4L968.7 531.8L963.0 549.6L963.4 558.7L960.9 572.7L957.2 582.0L951.9 588.8L951.5 594.1L949.8 599.3L944.5 603.7L943.8 605.6L941.9 605.6L943.1 606.7L942.6 607.7L937.6 609.3L934.3 611.5L926.5 623.3L925.3 627.9L922.0 629.5L922.7 632.6L921.7 638.6L920.9 640.2L919.8 639.6L918.0 640.7L920.6 641.4L914.2 648.4L912.1 653.8L909.9 664.2L910.5 667.4L909.3 667.2L908.0 668.1L907.6 669.1L908.1 670.2L904.9 672.7L900.3 682.5L896.1 689.1L893.0 708.1L890.6 715.9L890.3 722.1L891.2 726.8L890.2 733.2L847.5 714.1L849.0 710.1L843.7 694.7L842.7 694.0L838.7 692.3L833.4 693.1L831.6 692.3L830.4 692.8L828.4 695.3L824.5 694.5L823.1 694.8L821.9 696.3L818.3 696.2L811.1 693.6L808.3 693.3L804.8 694.9L802.3 695.0L792.8 692.9L787.5 689.9L783.8 689.1L773.8 690.4L772.2 692.9L772.8 695.5L768.8 696.8L765.8 695.8L762.4 693.4L756.8 686.4L753.8 683.8L743.3 677.9L740.2 675.7L740.2 674.4L739.2 673.2L736.0 671.5L734.1 661.4L731.6 660.0L723.1 657.9L721.1 656.1L720.3 656.4L717.4 661.3L716.3 661.1L712.9 656.3L711.6 649.4L710.6 649.1L708.8 646.5L706.5 645.2L701.1 643.7L697.2 643.5L693.1 645.6L690.3 645.4L686.7 643.5L679.9 641.7Z"
+};
 
-/* ---- build stops ---- */
-const stopsEl = document.getElementById('stops');
-let lastState=null;
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const project = ([lon,lat]) => [(lon-112.2)*23.5849, (-9.8-lat)*26.4700];
+const time = h => { const m=Math.round(h*60); return m<60 ? `about ${Math.max(5,Math.round(m/5)*5)} min` : `about ${Math.round(h*2)/2}\u00a0hr`.replace('.5','½'); };
+const dist = km => `${(km<10?km:Math.round(km/10)*10).toLocaleString('en-AU')}\u00a0km`;
+
+/* ---------- tiles ---------- */
+const tiles = $('tiles');
 STOPS.forEach((s,i)=>{
-  const n = String(i+1).padStart(2,'0');
-  if(s.state!==lastState){
-    const names={WA:'Western Australia',NT:'Northern Territory · the Red Centre',SA:'South Australia',VIC:'Victoria · the coast'};
-    const lt=document.createElement('div'); lt.className='leg-tag';
-    lt.textContent = names[s.state]||s.state;
-    stopsEl.appendChild(lt); lastState=s.state;
-  }
-  const sec=document.createElement('section');
-  sec.className='stop'; sec.id='stop-'+i; sec.dataset.idx=i;
-  sec.innerHTML=`
-    <div class="media"><img loading="lazy" alt="${s.name}, ${s.region}"></div>
-    <div class="frame"></div>
-    <div class="watermark serif" aria-hidden="true">${n}</div>
-    <div class="stop-in">
-      <div class="stop-meta rv"><span>${n} / 12</span><span class="state">${s.state}</span></div>
-      <div class="coords mono rv">${s.co}</div>
-      <h2 class="serif rv">${s.name}</h2>
-      <div class="region serif rv">${s.region}</div>
-      <div class="leg rv">${s.leg}</div>
-      <p class="desc rv">${s.desc}</p>
-      <div class="rv">
-        <div class="tabs" role="tablist" aria-label="${s.name} tips">
-          <button class="active" role="tab" id="t-${i}-stay" aria-controls="p-${i}-stay" aria-selected="true" tabindex="0" data-t="stay">Stay</button>
-          <button role="tab" id="t-${i}-taste" aria-controls="p-${i}-taste" aria-selected="false" tabindex="-1" data-t="taste">Taste</button>
-          <button role="tab" id="t-${i}-miss" aria-controls="p-${i}-miss" aria-selected="false" tabindex="-1" data-t="miss">Don't miss</button>
-        </div>
-        <div class="panels">
-          <div class="panel active" role="tabpanel" id="p-${i}-stay" aria-labelledby="t-${i}-stay" data-p="stay"><span class="k">Where to rest your head</span>${s.stay}</div>
-          <div class="panel" role="tabpanel" id="p-${i}-taste" aria-labelledby="t-${i}-taste" data-p="taste"><span class="k">What to eat &amp; drink</span>${s.taste}</div>
-          <div class="panel" role="tabpanel" id="p-${i}-miss" aria-labelledby="t-${i}-miss" data-p="miss"><span class="k">The unmissable</span>${s.miss}</div>
-        </div>
-      </div>
+  const r = ROADS[s.key], from = STOPS[i-1];
+  const el = document.createElement('article');
+  el.className='tile wait'; el.id=s.key; el.style.viewTransitionName='stop-'+s.key;
+  el.innerHTML = `
+    <div class="pic"><img loading="lazy" alt="" src="images/${s.key}-960.jpg" srcset="images/${s.key}-480.jpg 480w, images/${s.key}-960.jpg 960w, images/${s.key}-1920.jpg 1920w" sizes="(min-width:1000px) 270px, 48vw"></div>
+    <h3><button aria-expanded="false" aria-controls="more-${s.key}"><span class="num">${i+1}</span>${s.name}<small>${r ? dist(r.km)+' from '+from.name : 'The starting line'}</small></button></h3>
+    <div class="more" id="more-${s.key}" hidden>
+      <div class="trip">${r ? `${from.name} to ${s.name}: ${dist(r.km)}, ${time(r.hr)}` : 'Start here, with a full tank'}</div>
+      ${s.note?`<p><strong>${s.note}</strong></p>`:''}
+      <p>${s.text}</p>
+      <dl><div><dt>Stay</dt><dd>${s.stay}</dd></div><div><dt>Eat</dt><dd>${s.eat}</dd></div><div><dt>Don't miss</dt><dd>${s.see}</dd></div></dl>
+      <div class="nav">${from?`<button data-go="${from.key}">Back to ${from.name}</button>`:''}${STOPS[i+1]?`<button data-go="${STOPS[i+1].key}">On to ${STOPS[i+1].name}</button>`:''}<button class="back" data-map>Show the map</button></div>
     </div>`;
-  stopsEl.appendChild(sec);
-  const img=sec.querySelector('.media img');
-  img.onload=()=>img.classList.add('ld');
-  img.sizes='100vw'; img.srcset=`images/${s.key}-960.jpg 960w, images/${s.key}-1920.jpg 1920w`; img.src=`images/${s.key}-1920.jpg`;
+  tiles.append(el);
+  for(const [a,b] of [['mouseenter',true],['mouseleave',false]]) el.addEventListener(a,()=>near(s.key,b));
 });
+tiles.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go]'), head=e.target.closest('h3 button');
+  if(go) open(go.dataset.go,true);
+  else if(e.target.closest('[data-map]')) $('map').scrollIntoView({block:'center'});
+  else if(head){ const k=head.closest('.tile').id; open(k===current?null:k); }
+});
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ hideSign(); if(current){ const k=current; open(null); $(k).querySelector('h3 button').focus(); } } });
 
-/* ---- tabs ---- */
-stopsEl.addEventListener('click',e=>{
-  const b=e.target.closest('.tabs button'); if(b) pickTab(b);
-});
-/* arrow keys move between tabs */
-stopsEl.addEventListener('keydown',e=>{
-  const b=e.target.closest('.tabs button'); if(!b) return;
-  const all=[...b.parentElement.children], at=all.indexOf(b);
-  const to={ArrowRight:(at+1)%all.length,ArrowLeft:(at-1+all.length)%all.length,Home:0,End:all.length-1}[e.key];
-  if(to===undefined) return;
-  e.preventDefault(); all[to].focus(); pickTab(all[to]);
-});
-function pickTab(b){
-  const wrap=b.closest('.stop-in');
-  wrap.querySelectorAll('.tabs button').forEach(x=>{const on=x===b; x.classList.toggle('active',on); x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1;});
-  const t=b.dataset.t;
-  wrap.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.dataset.p===t));
+let current=null;
+function open(key,focus){
+  const change=()=>{
+    STOPS.forEach(s=>{
+      const t=$(s.key), on=s.key===key;
+      t.classList.remove('wait','in'); t.classList.toggle('open',on);
+      t.querySelector('h3 button').setAttribute('aria-expanded',on);
+      t.querySelector('.more').hidden=!on;
+      t.querySelector('img').sizes = on ? '(min-width:1000px) 560px, 96vw' : '(min-width:1000px) 270px, 48vw';
+    });
+    current=key; paintStops();
+  };
+  const after=()=>{
+    if(!key) return;
+    $(key).scrollIntoView({block:'start'});
+    if(focus) $(key).querySelector('h3 button').focus({preventScroll:true});
+  };
+  if(document.startViewTransition && !calm) document.startViewTransition(change).finished.finally(after);
+  else { change(); after(); }
 }
 
-/* ---- side rail ---- */
-const rail=document.getElementById('rail');
-STOPS.forEach((s,i)=>{
-  const btn=document.createElement('button'); btn.type='button'; btn.title=s.short; btn.setAttribute('aria-label','Go to '+s.name);
-  btn.onclick=()=>document.getElementById('stop-'+i).scrollIntoView({behavior:calm?'auto':'smooth'});
-  rail.appendChild(btn);
-});
-const railBtns=[...rail.children];
+/* ---------- map ---------- */
+const svg=$('svg'), map=$('map'), sign=$('sign'), NS='http://www.w3.org/2000/svg';
+const add=(p,tag,o={},text)=>{ const n=document.createElementNS(NS,tag); for(const k in o) n.setAttribute(k,o[k]); if(text!=null) n.textContent=text; p.append(n); return n; };
+let drawn=calm;
 
-/* ---- reveal + active tracking ---- */
-const io=new IntersectionObserver((es)=>{
-  es.forEach(en=>{
-    if(en.isIntersecting){
-      en.target.classList.add('seen');
-      const idx=en.target.dataset.idx;
-      if(idx!==undefined){
-        railBtns.forEach((b,bi)=>{b.classList.toggle('on',bi==idx); bi==idx?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');});
-        document.getElementById('nowlbl').textContent=(+idx+1).toString().padStart(2,'0')+' · '+STOPS[idx].short;
-      }
-    }
-  });
-},{threshold:.35});
-document.querySelectorAll('.stop').forEach(s=>io.observe(s));
-document.querySelector('.intro') && io.observe(document.querySelector('.intro'));
+function drawMap(){
+  svg.replaceChildren();
+  const w=map.clientWidth, small=w<560;
+  /* phones zoom in on the part of the country we're crossing */
+  const box = small ? [40,290,815,590] : [0,0,1000,911];
+  svg.setAttribute('viewBox',box.join(' '));
+  const px=box[2]/w, R=(small?9.5:13)*px;
+  const defs=add(svg,'defs');
+  const g=add(defs,'linearGradient',{id:'land',gradientUnits:'userSpaceOnUse',x1:200,y1:60,x2:760,y2:860});
+  [['0','#f0a04b'],['.4','#d9572f'],['.75','#a6342f'],['1','#6d2a4a']].forEach(([o,c])=>add(g,'stop',{offset:o,'stop-color':c}));
+  const mask=add(defs,'mask',{id:'reveal',maskUnits:'userSpaceOnUse',x:0,y:0,width:1000,height:950});
+  const land=add(svg,'g',{'aria-hidden':'true'});
+  Object.values(STATES).forEach(d=>add(land,'path',{class:'state',d,'stroke-width':1*px}));
 
-/* ---- route map ---- */
-(function(){
-  const svg=document.getElementById('routemap');
-  const pts=STOPS.map(s=>[s.mx,s.my]);
-  const d='M '+pts.map(p=>p.join(' ')).join(' L ');
-  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-  path.setAttribute('d',d); path.setAttribute('class','route');
-  svg.appendChild(path);
-  const len=path.getTotalLength();
-  document.getElementById('mapwrap').style.setProperty('--len',len);
-  // compass
-  const comp=document.createElementNS('http://www.w3.org/2000/svg','text');
-  comp.setAttribute('x',58);comp.setAttribute('y',70);comp.setAttribute('class','compass');
-  comp.textContent='N ↑'; svg.appendChild(comp);
-  // dots + labels
+  const spot=s=>{ const p=project(s.at); return [p[0]+s.push[0]*px,p[1]+s.push[1]*px]; };
+  const roads=add(svg,'g',{id:'roads',mask:drawn?'none':'url(#reveal)'}), hits=add(svg,'g'), shortHits=add(svg,'g');
   STOPS.forEach((s,i)=>{
-    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
-    c.setAttribute('cx',s.mx);c.setAttribute('cy',s.my);c.setAttribute('r',s.end?7:5);
-    c.setAttribute('class','dot'+(s.end?' end':''));c.style.transitionDelay=(.4+i*.12)+'s';
-    svg.appendChild(c);
-    const t=document.createElementNS('http://www.w3.org/2000/svg','text');
-    const left = s.mx>700 || s.key==='katatjuta';
-    const dy = {melbourne:-18,kalgoorlie:22,lochard:30,apostles:22,katatjuta:-12,kingscanyon:-12}[s.key] ?? (i%2?16:-10);
-    t.setAttribute('x',s.key==='lochard'?s.mx+8:s.key==='melbourne'?s.mx+30:left?s.mx-12:s.mx+12);
-    t.setAttribute('y',s.my+dy);
-    t.setAttribute('text-anchor',left?'end':'start');
-    t.setAttribute('class', s.end?'anchor':'lbl'+(['uluru','adelaide'].includes(s.key)?' key':''));
-    t.style.transitionDelay=(.6+i*.12)+'s';
-    t.textContent=s.short; svg.appendChild(t);
+    const r=ROADS[s.key]; if(!r) return;
+    const a=spot(STOPS[i-1]), b=spot(s);
+    /* very short hops join the two numbers, because the real road is too small to see */
+    const d = r.km<60 ? `M${a}Q${(a[0]+b[0])/2+10*px} ${(a[1]+b[1])/2-4*px} ${b}` : r.d;
+    const leg=add(roads,'g',{class:'leg','data-leg':s.key});
+    add(leg,'path',{class:'tar',d,'stroke-width':6.5*px});
+    add(leg,'path',{class:'paint',d,'stroke-width':1.5*px,'stroke-dasharray':`${6*px} ${4*px}`});
+    add(mask,'path',{class:'draw',d,pathLength:1,'stroke-width':14*px,style:`transition-delay:${(i-1)*.28}s`});
+    const hit=add(r.km<60?shortHits:hits,'path',{class:'hit',d,'stroke-width':(small?24:20)*px,tabindex:0,role:'img','aria-label':`${STOPS[i-1].name} to ${s.name}, ${dist(r.km)}, ${time(r.hr)}${s.note?'. '+s.note:''}`});
+    hit.addEventListener('pointermove',e=>showSign(i,e));
+    hit.addEventListener('pointerdown',e=>showSign(i,e));
+    hit.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') hideSign(); });
+    hit.addEventListener('focus',()=>{ if(hit.matches(':focus-visible')) showSign(i); });
+    hit.addEventListener('blur',hideSign);
   });
-  const mw=document.getElementById('mapwrap');
-  new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){mw.classList.add('draw');o.disconnect();}})},{threshold:.3}).observe(mw);
-})();
 
-/* ---- parallax + scroll progress ---- */
-const bar=document.getElementById('rbar');
-let ticking=false;
-function frame(){
-  const sc=window.scrollY, h=document.documentElement.scrollHeight-window.innerHeight;
-  bar.style.width=(h>0?(sc/h*100):0)+'%';
-  ticking=false;
-  if(calm) return;
-  document.querySelectorAll('.stop .media img, .hero .bg img').forEach(img=>{
-    const r=img.closest('section').getBoundingClientRect();
-    if(r.bottom>0 && r.top<window.innerHeight){
-      const prog=(window.innerHeight-r.top)/(window.innerHeight+r.height); // 0..1
-      const shift=(prog-0.5)*-60;
-      img.style.transform=`translateY(${shift}px) scale(1.08)`;
+  /* where roads overlap, the shorter leg goes on top so it can still be reached */
+  [...hits.children].sort((a,b)=>b.getTotalLength()-a.getTotalLength()).forEach(h=>hits.append(h));
+
+  STOPS.forEach((s,i)=>{
+    const p=project(s.at), q=spot(s);
+    const el=add(svg,'g',{class:'stop','data-stop':s.key,tabindex:0,role:'button','aria-label':`Open ${s.name}, stop ${i+1}`});
+    if(s.push[0]||s.push[1]) add(el,'line',{class:'lead-line',x1:p[0],y1:p[1],x2:q[0],y2:q[1],'stroke-width':1.5*px});
+    add(el,'circle',{class:'spot',cx:q[0],cy:q[1],r:(small?11:15)*px});
+    add(el,'circle',{cx:q[0],cy:q[1],r:R,'stroke-width':2*px});
+    add(el,'text',{class:'no',x:q[0],y:q[1]+(small?4.2:5)*px,'font-size':(small?12:14)*px},i+1);
+    if(!small){
+      const side={right:[R+6*px,5*px,'start'],left:[-R-6*px,5*px,'end'],above:[0,-R-8*px,'middle'],below:[0,R+17*px,'middle']}[s.label];
+      add(el,'text',{class:'name',x:q[0]+side[0],y:q[1]+side[1],'font-size':15*px,'stroke-width':3.5*px,style:`text-anchor:${side[2]}`},s.name);
     }
+    el.addEventListener('click',()=>open(s.key));
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(s.key,true); } });
+    el.addEventListener('mouseenter',()=>near(s.key,true)); el.addEventListener('mouseleave',()=>near(s.key,false));
   });
-  ticking=false;
+  paintStops();
 }
-window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(frame);ticking=true;}},{passive:true});
-frame();
+const paintStops=()=>svg.querySelectorAll('.stop').forEach(n=>n.classList.toggle('open',n.dataset.stop===current));
+function near(key,on){
+  $(key).classList.toggle('near',on);
+  svg.querySelector(`[data-stop="${key}"]`)?.classList.toggle('near',on);
+}
+function showSign(i,e){
+  const s=STOPS[i], r=ROADS[s.key];
+  if(sign.dataset.leg!==s.key){
+    sign.dataset.leg=s.key;
+    sign.innerHTML=`<b>${STOPS[i-1].name} to ${s.name}</b><span class="far"><span>${dist(r.km)}</span><span>${time(r.hr)}</span></span>${s.note?`<small>${s.note}</small>`:''}`;
+    svg.querySelectorAll('.leg').forEach(l=>l.classList.toggle('on',l.dataset.leg===s.key));
+    $('roads').classList.add('busy');
+  }
+  const m=map.getBoundingClientRect(); let x,y;
+  if(e){ x=e.clientX-m.left; y=e.clientY-m.top; }
+  else { const b=svg.querySelector(`[data-leg="${s.key}"]`).getBoundingClientRect(); x=b.left+b.width/2-m.left; y=b.top+b.height/2-m.top; }
+  const w=sign.offsetWidth, h=sign.offsetHeight;
+  /* on phones the sign parks in the Great Australian Bight, clear of the road */
+  if(m.width<560){ sign.style.transform=`translate(10px,${m.height-h-10}px)`; sign.classList.add('show'); return; }
+  const left=Math.min(Math.max(10,x-w/2),m.width-w-10), top=y-h-20<10 ? Math.min(y+24,m.height-h-10) : y-h-20;
+  sign.style.transform=`translate(${left}px,${top}px)`;
+  sign.classList.add('show');
+}
+function hideSign(){ delete sign.dataset.leg; sign.classList.remove('show'); $('roads')?.classList.remove('busy'); svg.querySelectorAll('.leg.on').forEach(l=>l.classList.remove('on')); }
+addEventListener('pointerdown',e=>{ if(!e.target.closest('.hit')) hideSign(); });
+
+drawMap();
+let last=map.clientWidth;
+new ResizeObserver(()=>{ if(Math.abs(map.clientWidth-last)>2){ last=map.clientWidth; hideSign(); drawMap(); } }).observe(map);
+
+/* ---------- things that happen as you scroll ---------- */
+new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ o.disconnect(); if(drawn) return; svg.classList.add('drawn'); setTimeout(()=>{ drawn=true; $('roads').removeAttribute('mask'); },3900); } },{threshold:.35}).observe(map);
+const reveal=new IntersectionObserver(es=>{
+  es.filter(e=>e.isIntersecting).forEach((e,n)=>{ if(e.target.classList.contains('wait')){ e.target.style.setProperty('--d',n*.08+'s'); e.target.classList.replace('wait','in'); } reveal.unobserve(e.target); });
+},{threshold:.12});
+tiles.querySelectorAll('.tile').forEach(t=>reveal.observe(t));
+tiles.addEventListener('animationend',e=>e.target.classList.remove('in'));
+let queued=false;
+function onScroll(){
+  queued=false;
+  const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+  $('road').style.clipPath=`inset(0 ${100-(max>0?y/max*100:0)}% 0 0)`;
+  if(!calm && y<innerHeight) $('heroimg').style.transform=`translateY(${y*.22}px) scale(${1+y/innerHeight*.07})`;
+}
+addEventListener('scroll',()=>{ if(!queued){ queued=true; requestAnimationFrame(onScroll); } },{passive:true});
+onScroll();
+
+/* links such as /#uluru open that stop straight away */
+const linked=location.hash.slice(1);
+if(STOPS.some(s=>s.key===linked)) open(linked);
 </script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 # 🚗 The Long Way East 🌅
 
-### *We could fly it in four hours. So naturally, we're driving for two weeks.*
+### *We could fly it in four hours. We're driving for two weeks.*
 
 **An illustrated road trip plan from Perth to Melbourne, by Tim & D'arcy, taking the least sensible route available.**
 
@@ -22,7 +22,7 @@
 
 **[🌅 Take the trip](https://long-way-east.vercel.app)**
 
-<img src="docs/tour.gif" width="760" alt="The site moving through Uluru at sunset, Perth, Uluru up close, Coober Pedy, the Twelve Apostles and Melbourne">
+<img src="docs/tour.gif" width="800" alt="Scrolling from Uluru at sunset down to a map of Australia, where the road draws itself from Perth to Melbourne beside photo tiles for each stop">
 
 </div>
 
@@ -47,57 +47,56 @@
 
 Some couples plan a road trip in a spreadsheet. We built a website.
 
-It's a single scrolling page that crosses the country one full-screen photo at a time, with somewhere to stay, something to eat and one thing not to miss at each stop.
+It's one page with a map of Australia, the actual roads we'd take and a photo tile for each stop. Open a tile for somewhere to stay, something to eat and one thing not to miss.
 
 > [!NOTE]
 > This is a plan, not a travel guide. Distances are approximate, and places to stay and eat can change, so check before you go. Much of the Kalgoorlie to Uluru leg is remote, unsealed road that needs permits, fuel planning and a look at current road conditions.
 
 ## 🗺 The route
 
-<img src="docs/map.gif" width="760" alt="The route drawing itself across a map, from Perth up to the Red Centre, then down through South Australia to Melbourne">
+<img src="docs/hover.gif" width="800" alt="Pointing at different roads on the map brings up a green road sign with the start, finish, distance and driving time">
 
-| # | Stop | State | Getting there |
-|:---:|---|:---:|---|
-| 1 | Perth | WA | Start here, with coffee |
-| 2 | Wave Rock | WA | 340 km |
-| 3 | Kalgoorlie | WA | 360 km |
-| 4 | Uluru | NT | About 1,460 km, so pack snacks |
-| 5 | Kata Tjuta | NT | 50 km |
-| 6 | Kings Canyon | NT | 300 km from Uluru |
-| 7 | Coober Pedy | SA | 740 km |
-| 8 | Flinders Ranges | SA | 700 km |
-| 9 | Adelaide | SA | 430 km |
-| 10 | Twelve Apostles | VIC | 680 km |
-| 11 | Loch Ard Gorge | VIC | 5 minutes, a welcome change |
-| 12 | Melbourne | VIC | 280 km along the coast |
+| # | Stop | State | Distance | Driving time |
+|:---:|---|:---:|---:|---|
+| 1 | Perth | WA | 0 km | Time for one more coffee |
+| 2 | Wave Rock | WA | 340 km | About 4 hr |
+| 3 | Kalgoorlie | WA | 360 km | About 4½ hr |
+| 4 | Uluru | NT | 1,460 km | About 30 hr, so pack snacks |
+| 5 | Kata Tjuta | NT | 40 km | About 30 min |
+| 6 | Kings Canyon | NT | 340 km | About 4 hr |
+| 7 | Coober Pedy | SA | 760 km | About 8½ hr |
+| 8 | Flinders Ranges | SA | 700 km | About 8½ hr |
+| 9 | Adelaide | SA | 460 km | About 5½ hr |
+| 10 | Twelve Apostles | VIC | 670 km | About 8½ hr |
+| 11 | Loch Ard Gorge | VIC | 4 km | About 5 min, a welcome change |
+| 12 | Melbourne | VIC | 280 km | About 4½ hr on the coast road |
 
-**Total: about 5,400 km**, or roughly 2,700 rounds of "I spy".
+**Total: about 5,400 km and 78 hours at the wheel**, or roughly 2,700 rounds of "I spy".
 
 ## ✨ Features
 
-- 🖼️ **Full-screen stops** with gentle parallax scrolling
-- ✍️ **A route map that draws itself** as you reach it
-- 🛏️ **Stay, Taste and Don't miss tabs** at every stop
-- 🛣️ **A road-marking progress bar**, so you always know how far is left
-- 📱 **Phone-sized photos**, because outback reception is a rumour
-- ⌨️ **Keyboard-friendly tabs**, a skip link and reduced-motion support
+- 🗺️ **A true map of Australia**, with the route following the actual roads
+- 🪧 **Road signs on hover**, showing where each leg starts, where it ends, how far and how long
+- 🖼️ **Photo tiles** that grow when you pick a number on the map
+- 🌇 **A sunset in the background** that fades from red dirt to night sky as you scroll
+- 🛣️ **A road along the top of the page**, so you always know how far is left
+- 📱 **A zoomed-in map for phones**, with smaller photos for patchy outback reception
+- ⌨️ **Full keyboard support**, a skip link and a calmer version for people who prefer less motion
 
 ## 📸 Screenshots
 
-### Pick a tab, any tab
+### Pick a number, open a stop
 
-<img src="docs/tabs.gif" width="760" alt="Switching between the Stay, Taste and Don't miss tabs on the Uluru stop">
+<img src="docs/tiles.gif" width="800" alt="Choosing Uluru, the Flinders Ranges and the Twelve Apostles on the map, with each photo tile growing to show its details">
 
-| Uluru | Coober Pedy |
+| The map | A stop |
 |:---:|:---:|
-| <img src="docs/uluru.jpg" alt="Uluru stop, with red rock walls and a green tree against blue sky"> | <img src="docs/coober-pedy.jpg" alt="Coober Pedy stop, with the Breakaways glowing red at sunset"> |
-| **Twelve Apostles** | **The start** |
-| <img src="docs/twelve-apostles.jpg" alt="Twelve Apostles stop, with limestone stacks in the surf"> | <img src="docs/home.jpg" alt="Opening screen with the title The Long Way East over Uluru at sunset"> |
+| <img src="docs/sign.jpg" alt="The map with a green road sign reading Kalgoorlie to Uluru, 1,460 km, about 30 hours"> | <img src="docs/uluru.jpg" alt="The Uluru tile open beside the map, with places to stay and eat"> |
 
 <details>
 <summary>📱 <b>On a phone</b> (passenger use only, please)</summary>
 <br>
-<img src="docs/mobile.jpg" width="300" alt="Opening screen on a phone, with Uluru at sunset behind the title">
+<img src="docs/mobile-map.jpg" width="280" alt="The map on a phone, zoomed in on the route, with photo tiles below"> <img src="docs/mobile-stop.jpg" width="280" alt="The Coober Pedy tile open on a phone">
 </details>
 
 ## 🧳 What's in the car (tech stack)
@@ -105,10 +104,10 @@ It's a single scrolling page that crosses the country one full-screen photo at a
 | Packed | Why |
 |---|---|
 | **HTML, CSS and vanilla JavaScript** | One file, no frameworks, plenty of boot space |
-| **IntersectionObserver** | Knows when you've arrived at a stop |
-| **SVG** | Draws the route without needing a map service |
+| **SVG** | Draws the map, with no map service or API key |
+| **View Transitions** | Makes the tiles grow smoothly where the browser supports it |
 | **Responsive images** | Sends phones a smaller photo |
-| **[Fraunces](https://fonts.google.com/specimen/Fraunces), [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) and [Space Mono](https://fonts.google.com/specimen/Space+Mono)** | Vintage travel poster meets road atlas |
+| **[Overpass](https://fonts.google.com/specimen/Overpass)** | A typeface based on highway signs, because of course |
 
 **Left at home:** React, a build step and any sense of urgency.
 
@@ -130,7 +129,7 @@ No installs and no tolls. The fonts need an internet connection, but everything 
 long-way-east/
 ├── index.html      # The whole journey, in one file
 ├── favicon.svg     # A tiny road into a tiny sunset
-├── images/         # Each photo in two sizes, plus the share preview
+├── images/         # Each photo in three sizes, plus the share preview
 └── docs/           # Screenshots and GIFs for this README
 ```
 
@@ -138,11 +137,12 @@ long-way-east/
 
 Every stop lives in one list called `STOPS` near the bottom of `index.html`. To make it yours:
 
-1. Edit the name, description and tips for each stop.
-2. Change `mx` and `my` to move its dot on the map.
-3. Add two photos to `images/`, named after the stop's `key`, such as `broome-960.jpg` and `broome-1920.jpg`.
+1. Edit the name, text and tips for each stop.
+2. Set `at` to its longitude and latitude. If two numbers overlap, nudge one with `push`.
+3. Add three photos to `images/`, named after the stop's `key`: `broome-480.jpg`, `broome-960.jpg` and `broome-1920.jpg`.
+4. In `ROADS`, add the distance (`km`), driving hours (`hr`) and road shape (`d`) for the leg that ends there.
 
-The page builds the rest. If you change the number of stops, update the "12" in the totals too.
+You can link straight to a stop too, such as [`/#uluru`](https://long-way-east.vercel.app/#uluru).
 
 ## ❓ FAQ (asked from the back seat)
 
@@ -171,6 +171,8 @@ The website is ready. One thing at a time.
 </details>
 
 ## 📷 Photo credits
+
+Map outlines come from [Natural Earth](https://www.naturalearthdata.com/). Route data is © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, routed with [OSRM](https://project-osrm.org/).
 
 All photos come from [Wikimedia Commons](https://commons.wikimedia.org) and were resized, compressed and cropped to fit the page. The photos, and the screenshots that show them, stay under their original licences.
 
